@@ -12,7 +12,7 @@ summary: The people behind the research.
 
 [LinkedIn](https://www.linkedin.com/in/ann-mary-toms-12202223b/) · [ORCID](https://orcid.org/0009-0008-1863-1501) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=8PuO37EAAAAJ)
 
-#### Hi, I'm Ann!
+#### Hi, I'm Dr. Ann!
 
 I'm an electrical engineer, researcher, and the founder of BEACON Lab. I enjoy solving complicated problems, connecting seemingly unrelated ideas, and occasionally making an already complicated optimization problem even more complicated, simply because there's always another interesting question worth exploring!
 
