@@ -10,7 +10,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.url == '/people/' %}
+<style>
+/* Founder credentials: single academic profile panel matching approved reference. */
+.founder-credentials{max-width:980px;margin:2.5rem 0 3rem;border:1px solid var(--line);border-radius:8px;padding:clamp(1rem,2.5vw,1.75rem);background:#fff}
+.credential-section{padding:1.6rem 0;border-top:1px solid var(--line)}
+.credential-section:first-child{padding-top:0;border-top:0}
+.credential-section:last-child{padding-bottom:0}
+.credential-section h3{font-size:1.3rem;font-weight:600;line-height:1.35;margin:0 0 1rem;color:var(--navy)}
+.credential-section h4{font-size:1rem;line-height:1.45;font-weight:600;margin:0 0 .3rem;color:var(--navy)}
+.credential-section p{font-size:.92rem;line-height:1.5;margin:0}
+.credential-section .credential-org{color:var(--navy);margin:0 0 .2rem}
+.credential-section .credential-detail,.credential-experience .credential-org{color:var(--steel);font-size:.88rem}
+.credential-list{list-style:none;margin:0;padding:0;display:grid;gap:1.15rem}
+.credential-list li{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.5rem;align-items:start}
+.credential-date{color:var(--crimson);font-size:.9rem;font-weight:600;padding-top:.25rem}
+.credential-education .credential-entry{border-left:2px solid var(--teal);padding:.15rem 0 .5rem .85rem;min-height:4rem}
+.credential-experience li{grid-template-columns:7rem minmax(0,1fr);gap:.6rem}
+.credential-experience .credential-date{font-size:.8rem}
+.credential-section .area-project-links{gap:.4rem}
+.credential-section .area-project-links a{padding:.5rem .65rem;border-radius:5px}
+.credential-section a{overflow-wrap:anywhere}
+@media(max-width:420px){.founder-credentials{padding:1rem}.credential-list li{grid-template-columns:3rem minmax(0,1fr)}.credential-experience li{grid-template-columns:1fr;gap:.2rem}.credential-experience .credential-date{padding-top:0}.credential-section{padding:1.25rem 0}}
+</style>
+{% endif %}
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
 <body>
