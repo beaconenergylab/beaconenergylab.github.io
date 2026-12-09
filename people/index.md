@@ -26,43 +26,46 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
 
 **Welcome to BEACON Lab. Let's explore what's possible!**
 
-### Education
-
-| Year | Degree | Institution |
-| :--- | :--- | :--- |
-| 2026 (expected) | **Ph.D. in Electrical Engineering**<br>Dissertation successfully defended; degree conferral pending | University of Houston |
-| 2022 | **M.S. in Electrical Engineering**<br>Specialization in Smart Energy | Rochester Institute of Technology |
-| 2017 | **B.Tech. in Electrical & Electronics Engineering** | University of Kerala |
-
-### Professional Experience
-
-| Period | Position | Organization |
-| :--- | :--- | :--- |
-| 2023–Present | **Graduate Research Assistant** | Renewable Power Grids Lab, University of Houston |
-| 2024–2025 | **Teaching Assistant** | University of Houston |
-| 2017–2020 | **Electrical Engineer** | CKR Consulting Engineers, Dubai, UAE |
-
-### Research Interests
-
-<ul class="area-project-links" aria-label="Research interests">
-  <li><a href="{{ '/research/#areas' | relative_url }}">Microgrids</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Power Systems</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Renewable Energy</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Energy Storage</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Mathematical Optimization</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Artificial Intelligence</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Water–Energy Nexus</a></li>
-  <li><a href="{{ '/research/#areas' | relative_url }}">Sustainable Data Centers</a></li>
-</ul>
-
-### Professional Leadership
-
-**Founder and President**  
-IEEE PES/PELS/IAS Student Chapter, University of Houston
-
-### Selected Publications
-
-[Explore the full publication library]({{ '/publications/' | relative_url }}) or visit my [Google Scholar profile](https://scholar.google.com/citations?hl=en&user=8PuO37EAAAAJ).
+<div class="founder-credentials">
+  <section class="credential-section" aria-labelledby="founder-education">
+    <h3 id="founder-education">Education</h3>
+    <ol class="credential-list credential-education">
+<li><span class="credential-date">2026</span><div class="credential-entry"><h4>Ph.D. in Electrical Engineering</h4><p class="credential-org">University of Houston</p><p class="credential-detail">Dissertation successfully defended; degree conferral pending</p></div></li>
+<li><span class="credential-date">2022</span><div class="credential-entry"><h4>M.S. in Electrical Engineering</h4><p class="credential-org">Rochester Institute of Technology</p><p class="credential-detail">Specialization in Smart Energy</p></div></li>
+<li><span class="credential-date">2017</span><div class="credential-entry"><h4>B.Tech. in Electrical &amp; Electronics Engineering</h4><p class="credential-org">University of Kerala</p></div></li>
+    </ol>
+  </section>
+  <section class="credential-section" aria-labelledby="founder-experience">
+    <h3 id="founder-experience">Professional Experience</h3>
+    <ol class="credential-list credential-experience">
+<li><span class="credential-date">2023–Present</span><div class="credential-entry"><h4>Graduate Research Assistant</h4><p class="credential-org">Renewable Power Grids Lab, University of Houston</p></div></li>
+<li><span class="credential-date">2024–2025</span><div class="credential-entry"><h4>Teaching Assistant</h4><p class="credential-org">University of Houston</p></div></li>
+<li><span class="credential-date">2017–2020</span><div class="credential-entry"><h4>Electrical Engineer</h4><p class="credential-org">CKR Consulting Engineers, Dubai, UAE</p></div></li>
+    </ol>
+  </section>
+  <section class="credential-section" aria-labelledby="founder-interests">
+    <h3 id="founder-interests">Research Interests</h3>
+    <ul class="area-project-links" aria-label="Research interests">
+<li><a href="{{ '/research/#power' | relative_url }}">Microgrids</a></li>
+<li><a href="{{ '/research/#power' | relative_url }}">Power Systems</a></li>
+<li><a href="{{ '/research/#renewables' | relative_url }}">Renewable Energy</a></li>
+<li><a href="{{ '/research/#storage' | relative_url }}">Energy Storage</a></li>
+<li><a href="{{ '/research/#intelligence' | relative_url }}">Mathematical Optimization</a></li>
+<li><a href="{{ '/research/#intelligence' | relative_url }}">Artificial Intelligence</a></li>
+<li><a href="{{ '/research/#water' | relative_url }}">Water–Energy Nexus</a></li>
+<li><a href="{{ '/research/#digital' | relative_url }}">Sustainable Data Centers</a></li>
+    </ul>
+  </section>
+  <section class="credential-section" aria-labelledby="founder-leadership">
+    <h3 id="founder-leadership">Professional Leadership</h3>
+    <h4>Founder and President</h4>
+    <p class="credential-org">IEEE PES/PELS/IAS Student Chapter, University of Houston</p>
+  </section>
+  <section class="credential-section" aria-labelledby="founder-publications">
+    <h3 id="founder-publications">Selected Publications</h3>
+    <p><a href="{{ '/publications/' | relative_url }}">Explore the full publication library →</a> &nbsp; <a href="https://scholar.google.com/citations?hl=en&amp;user=8PuO37EAAAAJ">Google Scholar →</a></p>
+  </section>
+</div>
 
 ## Researchers {#researchers}
 
