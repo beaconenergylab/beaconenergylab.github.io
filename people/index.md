@@ -26,6 +26,44 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
 
 **Welcome to BEACON Lab. Let's explore what's possible!**
 
+### Education
+
+| Year | Degree | Institution |
+| :--- | :--- | :--- |
+| 2026 (expected) | **Ph.D. in Electrical Engineering**<br>Dissertation successfully defended; degree conferral pending | University of Houston |
+| 2022 | **M.S. in Electrical Engineering**<br>Specialization in Smart Energy | Rochester Institute of Technology |
+| 2017 | **B.Tech. in Electrical & Electronics Engineering** | University of Kerala |
+
+### Professional Experience
+
+| Period | Position | Organization |
+| :--- | :--- | :--- |
+| 2023–Present | **Graduate Research Assistant** | Renewable Power Grids Lab, University of Houston |
+| 2024–2025 | **Teaching Assistant** | University of Houston |
+| 2017–2020 | **Electrical Engineer** | CKR Consulting Engineers, Dubai, UAE |
+
+### Research Interests
+
+<ul class="area-project-links" aria-label="Research interests">
+  <li><a href="{{ '/research/#areas' | relative_url }}">Microgrids</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Power Systems</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Renewable Energy</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Energy Storage</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Mathematical Optimization</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Artificial Intelligence</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Water–Energy Nexus</a></li>
+  <li><a href="{{ '/research/#areas' | relative_url }}">Sustainable Data Centers</a></li>
+</ul>
+
+### Professional Leadership
+
+**Founder and President**  
+IEEE PES/PELS/IAS Student Chapter, University of Houston
+
+### Selected Publications
+
+[Explore the full publication library]({{ '/publications/' | relative_url }}) or visit my [Google Scholar profile](https://scholar.google.com/citations?hl=en&user=8PuO37EAAAAJ).
+
 ## Researchers {#researchers}
 
 This section is reserved for confirmed research group members.
