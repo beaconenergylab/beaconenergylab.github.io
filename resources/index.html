@@ -1,0 +1,8 @@
+---
+layout: page
+title: Resources
+section: Open science
+summary: Software, datasets, interactive tools and technical resources.
+---
+{% include filter.html label="resources" types="software:Software & codes|dataset:Datasets|tool:Interactive tools|technical:Technical resources" %}
+<div data-records>{% for item in site.resources %}<article class="record" data-record data-type="{{ item.type | escape }}"><h2>{{ item.title | escape }}</h2><p>{{ item.summary | escape }}</p>{% if item.link %}<a href="{{ item.link | escape }}">Access resource</a>{% endif %}{% if item.license %}<p>License: {{ item.license | escape }}</p>{% endif %}</article>{% else %}<p class="empty">Resources will appear here after release permissions and licensing are confirmed.</p>{% endfor %}</div>

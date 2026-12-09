@@ -1,0 +1,34 @@
+{
+  "hero": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Sunset-Offshore-Windpark-Borkum-2015_03.jpg",
+    "title": "Sunset with Riffgat offshore wind farm",
+    "author": "MTheiler",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset-Offshore-Windpark-Borkum-2015_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "wake-net": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Block_Island_Offshore_Wind_Turbines.jpg",
+    "title": "Block Island offshore wind turbines",
+    "author": "Doodybutch",
+    "source": "https://commons.wikimedia.org/wiki/File:Block_Island_Offshore_Wind_Turbines.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "hyperscale-watter-nex": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_(22370909788).jpg/1280px-Datacenter_Server_Racks_(22370909788).jpg",
+    "title": "Data center server racks",
+    "author": "Carl Lender",
+    "source": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "remo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Solar_Panel_Farm.jpg/960px-Solar_Panel_Farm.jpg",
+    "title": "Solar panel farm",
+    "author": "TheUltimateGrass",
+    "source": "https://commons.wikimedia.org/wiki/File:Solar_Panel_Farm.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

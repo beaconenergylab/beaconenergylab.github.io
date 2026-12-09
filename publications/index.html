@@ -1,0 +1,8 @@
+---
+layout: page
+title: Publications
+section: Scholarship
+summary: Search the BEACON research publication library.
+---
+{% include filter.html label="publications" types="journal:Journal articles|conference:Conference papers|report:Dissertations and reports" %}
+<div data-records>{% assign papers = site.publications | sort: "year" | reverse %}{% for paper in papers %}<article class="record" data-record data-type="{{ paper.type | escape }}"><h2>{{ paper.title | escape }}</h2><p>{{ paper.authors | escape }} · {{ paper.year }} · {{ paper.venue | escape }}</p><p>{{ paper.summary | escape }}</p>{% if paper.doi %}<a href="{{ paper.doi | escape }}">DOI / publisher</a>{% endif %}{% if paper.bibtex %}<details><summary>BibTeX</summary><pre><code>{{ paper.bibtex | escape }}</code></pre></details>{% endif %}</article>{% else %}<p class="empty">Verified publication records will be added during content review.</p>{% endfor %}</div>

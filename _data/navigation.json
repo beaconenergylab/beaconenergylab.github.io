@@ -1,0 +1,154 @@
+[
+  {
+    "title": "About",
+    "items": [
+      {
+        "title": "Mission & Vision",
+        "url": "/about/#mission"
+      },
+      {
+        "title": "Our Story",
+        "url": "/about/#story"
+      },
+      {
+        "title": "Research Philosophy",
+        "url": "/about/#philosophy"
+      }
+    ]
+  },
+  {
+    "title": "Research",
+    "items": [
+      {
+        "title": "Research Areas",
+        "url": "/research/#areas"
+      },
+      {
+        "title": "Research Projects",
+        "url": "/research/#projects"
+      },
+      {
+        "title": "Collaborations",
+        "url": "/research/#collaborations"
+      }
+    ]
+  },
+  {
+    "title": "Publications",
+    "items": [
+      {
+        "title": "All Publications",
+        "url": "/publications/"
+      },
+      {
+        "title": "Journal Articles",
+        "url": "/publications/?type=journal"
+      },
+      {
+        "title": "Conference Papers",
+        "url": "/publications/?type=conference"
+      },
+      {
+        "title": "Dissertations & Reports",
+        "url": "/publications/?type=report"
+      }
+    ]
+  },
+  {
+    "title": "Resources",
+    "items": [
+      {
+        "title": "Software & Codes",
+        "url": "/resources/?type=software"
+      },
+      {
+        "title": "Datasets",
+        "url": "/resources/?type=dataset"
+      },
+      {
+        "title": "Interactive Tools",
+        "url": "/resources/?type=tool"
+      },
+      {
+        "title": "Technical Resources",
+        "url": "/resources/?type=technical"
+      }
+    ]
+  },
+  {
+    "title": "People",
+    "items": [
+      {
+        "title": "Founder",
+        "url": "/people/#founder"
+      },
+      {
+        "title": "Researchers",
+        "url": "/people/#researchers"
+      },
+      {
+        "title": "Collaborators",
+        "url": "/people/#collaborators"
+      },
+      {
+        "title": "Alumni",
+        "url": "/people/#alumni"
+      }
+    ]
+  },
+  {
+    "title": "Teaching",
+    "items": [
+      {
+        "title": "Courses",
+        "url": "/teaching/#courses"
+      },
+      {
+        "title": "Tutorials",
+        "url": "/teaching/#tutorials"
+      },
+      {
+        "title": "Educational Resources",
+        "url": "/teaching/#resources"
+      }
+    ]
+  },
+  {
+    "title": "News & Impact",
+    "items": [
+      {
+        "title": "Latest News",
+        "url": "/news/"
+      },
+      {
+        "title": "Research Blog",
+        "url": "/blog/"
+      },
+      {
+        "title": "Awards & Recognition",
+        "url": "/news/?type=award"
+      },
+      {
+        "title": "Talks & Outreach",
+        "url": "/news/?type=talk"
+      }
+    ]
+  },
+  {
+    "title": "Contact",
+    "items": [
+      {
+        "title": "General Inquiries",
+        "url": "/contact/#inquiries"
+      },
+      {
+        "title": "Collaborate with Us",
+        "url": "/contact/#collaborate"
+      },
+      {
+        "title": "Opportunities",
+        "url": "/contact/#opportunities"
+      }
+    ]
+  }
+]

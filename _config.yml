@@ -1,0 +1,37 @@
+title: BEACON Lab
+description: Bridging Energy, AI & Control for Optimal Networks
+url: https://beaconenergylab.github.io
+baseurl: ""
+public_preview: true
+markdown: kramdown
+permalink: pretty
+collections:
+  projects:
+    output: true
+    permalink: /research/projects/:name/
+  publications:
+    output: false
+  resources:
+    output: false
+  articles:
+    output: true
+    permalink: /blog/:name/
+  news:
+    output: true
+    permalink: /news/:name/
+defaults:
+  - scope: {path: "", type: projects}
+    values: {layout: project}
+  - scope: {path: "", type: articles}
+    values: {layout: article}
+  - scope: {path: "", type: news}
+    values: {layout: article}
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - docs
+  - vendor
+  - .github
+  - scripts
+  - preview

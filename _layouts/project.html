@@ -1,0 +1,10 @@
+---
+layout: page
+section: Research / Projects
+---
+<p><a href="{{ '/research/#projects' | relative_url }}">← All projects</a></p>
+{% if page.areas %}<div class="tags">{% for id in page.areas %}{% assign area = site.data.areas | where: "id", id | first %}{% if area %}<span>{{ area.title | escape }}</span>{% endif %}{% endfor %}</div>{% endif %}
+{{ content }}
+<h2>Related publications</h2>{% assign papers = site.publications | where_exp: "p", "p.projects contains page.slug" %}{% for paper in papers %}<article class="record"><h3>{{ paper.title | escape }}</h3><p>{{ paper.authors | escape }} · {{ paper.year }}</p>{% if paper.doi %}<a href="{{ paper.doi | escape }}">Publication</a>{% endif %}</article>{% else %}<p>Publication details are awaiting review.</p>{% endfor %}
+<h2>Software &amp; datasets</h2>{% assign resources = site.resources | where_exp: "r", "r.projects contains page.slug" %}{% for item in resources %}<p><a href="{{ item.link | escape }}">{{ item.title | escape }}</a></p>{% else %}<p>Resources will be listed when approved for release.</p>{% endfor %}
+<h2>Contributors &amp; acknowledgments</h2><p>Project contributors, originating institutions and funding acknowledgments will be confirmed before publication.</p>

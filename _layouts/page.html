@@ -1,0 +1,5 @@
+---
+layout: default
+---
+<section class="page-hero"><div class="wrap"><p class="eyebrow">{{ page.section | default: "BEACON LAB" | escape }}</p><h1>{{ page.title | escape }}</h1>{% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}</div></section>
+<div class="wrap content">{{ content }}</div>

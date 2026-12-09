@@ -1,0 +1,8 @@
+---
+layout: page
+title: Research Blog
+section: News & Impact / Research Blog
+summary: Technical perspectives, research methods and ideas across energy, AI and control.
+---
+{% include filter.html label="articles" %}
+<div data-records>{% assign articles = site.articles | sort: "date" | reverse %}{% for item in articles %}<article class="record" data-record><p class="eyebrow">{{ item.date | date: "%B %-d, %Y" }} · {{ item.author | escape }}</p><h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2><p>{{ item.summary | escape }}</p><div class="tags">{% for tag in item.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div></article>{% else %}<p class="empty">The research blog is ready for its first approved article.</p>{% endfor %}</div>

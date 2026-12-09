@@ -1,0 +1,12 @@
+<header class="site-header"><div class="wrap header-top">
+<a class="brand" href="{{ '/' | relative_url }}" aria-label="BEACON Lab home">
+<img src="{{ '/assets/images/beacon-mark.png' | relative_url }}" alt="" width="42" height="75">
+<span><strong>BEACON <em>Lab</em></strong><small>Bridging Energy, AI &amp; Control for Optimal Networks</small></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+</div><nav id="main-nav" aria-label="Main navigation" class="wrap main-nav">
+{% for section in site.data.navigation %}
+<details class="nav-group"><summary>{{ section.title | escape }}</summary><ul>
+{% for link in section.items %}<li><a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a></li>{% endfor %}
+</ul></details>
+{% endfor %}
+</nav></header>

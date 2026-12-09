@@ -1,0 +1,27 @@
+name: Private website preview
+on:
+  push:
+    branches: [website-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+      - name: Validate links and prepare local preview
+        run: python3 scripts/prepare_preview.py
+      - name: Upload private preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEACON-website-preview
+          path: preview/
+          retention-days: 7
