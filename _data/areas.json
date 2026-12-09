@@ -1,0 +1,32 @@
+[
+  {
+    "id": "power",
+    "title": "Power Systems & Microgrids",
+    "summary": "Planning, operation, resilience and energy management."
+  },
+  {
+    "id": "renewables",
+    "title": "Renewable Energy Systems",
+    "summary": "Wind, wave, tidal and solar energy systems."
+  },
+  {
+    "id": "storage",
+    "title": "Energy Storage",
+    "summary": "Battery sizing, degradation and system integration."
+  },
+  {
+    "id": "water",
+    "title": "Water–Energy Nexus",
+    "summary": "Integrated water and energy infrastructure optimization."
+  },
+  {
+    "id": "digital",
+    "title": "Sustainable Digital Infrastructure",
+    "summary": "Data centers, computing demand and resource sustainability."
+  },
+  {
+    "id": "intelligence",
+    "title": "AI, Optimization & Control",
+    "summary": "Forecasting, intelligent decisions and condition monitoring."
+  }
+]

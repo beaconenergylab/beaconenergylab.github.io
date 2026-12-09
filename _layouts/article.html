@@ -1,0 +1,6 @@
+---
+layout: page
+---
+<p class="byline">{% if page.author %}{{ page.author | escape }} · {% endif %}{% if page.date %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</p>
+<div class="prose">{{ content }}</div>
+{% if page.type %}<a href="{{ '/news/' | relative_url }}">← News &amp; Impact</a>{% else %}<a href="{{ '/blog/' | relative_url }}">← Research Blog</a>{% endif %}
