@@ -1,0 +1,7 @@
+---
+layout: page
+title: Image credits
+section: About
+summary: Photographs are illustrative and do not depict BEACON-owned facilities or project results.
+---
+{% for entry in site.data.photos %}{% assign photo = entry[1] %}<article class="record"><h2>{{ photo.title | escape }}</h2><p>Photographer: {{ photo.author | escape }} · <a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a> · <a href="{{ photo.source | escape }}">Original source</a>.</p><p>Displayed with responsive cropping; the hero uses a dark CSS overlay for readability. No affiliation or endorsement is implied.</p></article>{% endfor %}
