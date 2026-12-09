@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+{% if site.public_preview %}<meta name="robots" content="noindex, follow">{% endif %}
 <title>{% if page.title %}{{ page.title | escape }} | {% endif %}BEACON Lab</title>
 <meta name="description" content="{{ page.summary | default: site.description | escape }}">
 <link rel="icon" href="{{ '/assets/images/beacon-mark.png' | relative_url }}">
@@ -15,6 +16,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {% include header.html %}
+{% if site.public_preview %}<aside class="preview-notice" aria-label="Website development status"><div class="wrap preview-notice-inner"><strong>Website under construction</strong><span>Explore this early preview of BEACON Lab. Content and design are evolving; feedback is welcome.</span></div></aside>{% endif %}
 <main id="main" tabindex="-1">{{ content }}</main>
 {% include footer.html %}
 </body>

@@ -15,3 +15,6 @@
 
 /* Research area cards: readable, independent project links. */
 .content .area-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.area-related{width:100%;margin-top:auto;padding-top:.8rem}.area-card .area-related-label{font-size:.75rem;font-weight:600;letter-spacing:.035em;color:var(--steel);margin:0 0 .5rem}.area-project-links{display:flex;flex-wrap:wrap;gap:.45rem .5rem;list-style:none;margin:0;padding:0}.area-project-links li{margin:0;min-width:0;max-width:100%}.area-project-links a{display:block;padding:.3rem .6rem;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--teal);font-size:.82rem;font-weight:500;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}.area-project-links a:hover,.area-project-links a:focus-visible{border-color:var(--teal);text-decoration:underline;background:var(--white)}
+
+/* Public feedback preview notice */
+.preview-notice{background:var(--white);border-bottom:1px solid var(--line);color:var(--navy)}.preview-notice-inner{display:flex;align-items:center;gap:.8rem 1.2rem;padding-block:.65rem;font-size:.85rem;line-height:1.5}.preview-notice strong{border-left:3px solid var(--amber);padding-left:.65rem;white-space:nowrap;color:var(--navy)}.preview-notice span{color:var(--steel)}@media(max-width:720px){.preview-notice-inner{flex-wrap:wrap;gap:.35rem}}
