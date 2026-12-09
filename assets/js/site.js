@@ -1,5 +1,28 @@
 document.documentElement.classList.add("js");
 const nav=document.querySelector(".main-nav"), toggle=document.querySelector(".menu-toggle");
 if(nav&&toggle){const mq=matchMedia("(max-width:720px)");const sync=()=>{toggle.hidden=!mq.matches;if(!mq.matches){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}};sync();mq.addEventListener("change",sync);toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});const groups=[...nav.querySelectorAll("details")];groups.forEach(g=>g.addEventListener("toggle",()=>{if(g.open)groups.filter(other=>other!==g).forEach(other=>other.open=false)}));document.addEventListener("click",e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))groups.forEach(g=>g.open=false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const opened=groups.find(g=>g.open);if(opened){opened.open=false;opened.querySelector("summary").focus()}else if(nav.classList.contains("open")){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.focus()}}})}
-const form=document.querySelector("[data-filter]");if(form){const records=[...document.querySelectorAll("[data-record]")],q=form.elements.q,type=form.elements.type,count=document.querySelector("[data-filter-count]");const params=new URLSearchParams(location.search);q.value=params.get("q")||"";if(type&&[...type.options].some(o=>o.value===params.get("type")))type.value=params.get("type");const filter=()=>{const term=q.value.trim().toLowerCase(),category=type?type.value:"";let shown=0;for(const r of records){const match=(!term||r.textContent.toLowerCase().includes(term))&&(!category||r.dataset.type===category);r.hidden=!match;if(match)shown++}document.querySelectorAll("[data-year-group]").forEach(g=>{const active=[...g.querySelectorAll("[data-record]")].filter(r=>!r.hidden).length;g.hidden=active===0;const c=g.querySelector(".publication-year-count");if(c)c.textContent=active+" publication"+(active===1?"":"s")});const empty=document.querySelector("[data-no-results]");if(empty)empty.hidden=shown!==0;if(count)count.textContent=records.length?shown+" of "+records.length+" results":""};form.addEventListener("submit",e=>{e.preventDefault();filter()});q.addEventListener("input",filter);if(type)type.addEventListener("change",filter);form.addEventListener("reset",()=>setTimeout(filter,0));filter()}
+const form=document.querySelector("[data-filter]");
+if(form){
+  const records=[...document.querySelectorAll("[data-record]")],q=form.elements.namedItem("q"),type=form.elements.namedItem("type"),year=form.elements.namedItem("year"),researcher=form.elements.namedItem("researcher"),count=document.querySelector("[data-filter-count]"),clear=form.querySelector(".publication-clear"),isPublication=form.classList.contains("publication-filter");
+  const params=new URLSearchParams(location.search);
+  q.value=params.get("q")||"";
+  for(const [control,key] of [[type,"type"],[year,"year"],[researcher,"researcher"]]){if(control&&[...control.options].some(o=>o.value===params.get(key)))control.value=params.get(key);}
+  const normalize=v=>v.trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"");
+  const filter=()=>{
+    const term=normalize(q.value),category=type?type.value:"",selectedYear=year?year.value:"",author=researcher?normalize(researcher.value):"";
+    let shown=0;
+    for(const r of records){
+      const authors=(r.dataset.authors||"").split(",").map(normalize);
+      const match=(!term||term.split(/\s+/).every(word=>normalize(r.textContent).includes(word)))&&(!category||r.dataset.type===category)&&(!selectedYear||r.dataset.year===selectedYear)&&(!author||authors.includes(author));
+      r.hidden=!match;if(match)shown++;
+    }
+    document.querySelectorAll("[data-year-group]").forEach(g=>{const active=[...g.querySelectorAll("[data-record]")].filter(r=>!r.hidden).length;g.hidden=active===0;const c=g.querySelector(".publication-year-count");if(c)c.textContent=active+" publication"+(active===1?"":"s")});
+    const empty=document.querySelector("[data-no-results]");if(empty)empty.hidden=shown!==0;
+    if(count)count.textContent=isPublication?shown+" of "+records.length+" academic works":records.length?shown+" of "+records.length+" results":"";
+    if(clear)clear.hidden=!(term||category||selectedYear||author);
+  };
+  form.addEventListener("submit",e=>{e.preventDefault();filter()});q.addEventListener("input",filter);
+  for(const control of [type,year,researcher])if(control)control.addEventListener("change",filter);
+  form.addEventListener("reset",()=>setTimeout(filter,0));filter();
+}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-bibtex]");if(!b)return;const scope=b.closest(".publication-record");const code=scope?.querySelector("[data-bibtex]");const status=scope?.querySelector(".copy-status");if(!code)return;try{await navigator.clipboard.writeText(code.textContent);if(status)status.textContent="Copied";}catch{const d=scope.querySelector(".publication-bibtex");if(d)d.open=true;if(status)status.textContent="Select and copy the citation below.";}});

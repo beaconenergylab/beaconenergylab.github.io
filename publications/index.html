@@ -4,7 +4,21 @@ title: Publications
 section: Scholarship
 summary: Journal articles, conference papers and academic research.
 ---
-{% include filter.html label="publications" types="journal:Journal articles|conference:Conference papers|report:Dissertations and reports" %}
+{% assign publication_years = site.publications | map: "year" | uniq | sort | reverse %}
+{% assign publication_authors = site.publications | map: "authors" | join: ", " | split: ", " | uniq | sort_natural %}
+<form class="publication-filter" data-filter role="search" aria-label="Search and filter publications">
+  <h2 class="publication-filter-title">Publications</h2>
+  <div class="publication-search-field">
+    <label class="publication-visually-hidden" for="query">Search publications</label>
+    <input id="query" name="q" type="search" placeholder="Search publications..." autocomplete="off">
+  </div>
+  <div class="publication-filter-grid">
+    <div><label for="type">Publication type</label><select id="type" name="type"><option value="">All publications</option><option value="journal">Journal articles</option><option value="conference">Conference papers</option><option value="report">Dissertations and reports</option></select></div>
+    <div><label for="publication-year">Publication year</label><select id="publication-year" name="year"><option value="">All years</option>{% for y in publication_years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></div>
+    <div><label for="publication-researcher">Researcher / author</label><select id="publication-researcher" name="researcher"><option value="">All researchers</option>{% for author in publication_authors %}{% unless author == empty %}<option value="{{ author | escape }}">{{ author | escape }}</option>{% endunless %}{% endfor %}</select></div>
+  </div>
+  <div class="publication-filter-footer"><p data-filter-count aria-live="polite">{{ site.publications.size }} of {{ site.publications.size }} academic works</p><button type="reset" class="publication-clear" hidden>Clear filters</button></div>
+</form>
 <div class="publication-library" data-records>
 {% assign papers = site.publications | sort: "year" | reverse %}
 {% assign years = papers | group_by: "year" %}
@@ -12,7 +26,7 @@ summary: Journal articles, conference papers and academic research.
 <section class="publication-year" data-year-group aria-labelledby="year-{{ year.name }}">
   <div class="publication-year-heading"><h2 id="year-{{ year.name }}">{{ year.name }}</h2><span class="publication-year-rule"></span><span class="publication-year-count">{{ year.items.size }} {% if year.items.size == 1 %}publication{% else %}publications{% endif %}</span></div>
   {% for paper in year.items %}
-  <article class="publication-record" data-record data-type="{{ paper.type | escape }}">
+  <article class="publication-record" data-record data-type="{{ paper.type | escape }}" data-year="{{ paper.year }}" data-authors="{{ paper.authors | escape }}">
     <p class="publication-type">{{ paper.type_label | escape }}</p>
     <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
     <p class="publication-authors">{% include publication-authors.html authors=paper.authors %}</p>
