@@ -31,3 +31,7 @@ doi: "https://doi.org/REPLACE"
 - Hide or simplify empty researcher, alumni, teaching and opportunity sections before public launch if still empty.
 - Test Jekyll build, navigation links, filters with real records, mobile layout, keyboard operation, focus, contrast, screen reader headings and external font fallback.
 - Owner approves merge, visibility change and Pages configuration separately.
+
+## BEACON authors and member profiles
+
+The member registry is `_data/members.json`. Add a confirmed BEACON researcher only when their public profile is approved. Each entry contains a stable unique `id`, canonical `name`, `role`, and internal `profile_url` pointing to an existing member page or profile anchor. Keep names in publication records consistent with the canonical member name. The shared publication-authors include automatically renders registered authors in bold and links them to their profile. External co-authors retain regular text and original author order. Do not add external collaborators to the registry unless they are confirmed BEACON members. Test the link whenever adding a profile, and retain appropriate historical affiliation and authorship credit. The registry is not evidence that a paper was produced at BEACON; publication research-origin metadata remains separate.

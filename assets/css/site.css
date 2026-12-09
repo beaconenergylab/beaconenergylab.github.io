@@ -81,3 +81,8 @@
 .publication-filter-footer p{color:var(--steel);font-size:.82rem;margin:0}
 .publication-clear{border:none;background:transparent;color:var(--teal);text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer;padding:.2rem}
 @media(max-width:650px){.publication-filter-grid{grid-template-columns:1fr;gap:.65rem}}
+
+/* Lab member authors link to their individual BEACON profiles. */
+.beacon-author{font-weight:700;color:var(--navy)}
+.beacon-author-link{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}
+.beacon-author-link:hover,.beacon-author-link:focus-visible{color:var(--teal);text-decoration-thickness:2px}
