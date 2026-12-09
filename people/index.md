@@ -63,6 +63,8 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
   </section>
   <section class="credential-section" aria-labelledby="founder-publications">
     <h3 id="founder-publications">Selected Publications</h3>
+{% assign selected_papers = site.publications | sort: "year" | reverse %}
+<ul class="founder-publications-list">{% for paper in selected_papers limit:3 %}<li><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a> <span>({{ paper.year }})</span></li>{% endfor %}</ul>
     <p><a href="{{ '/publications/' | relative_url }}">Explore the full publication library →</a> &nbsp; <a href="https://scholar.google.com/citations?hl=en&amp;user=8PuO37EAAAAJ">Google Scholar →</a></p>
   </section>
 </div>

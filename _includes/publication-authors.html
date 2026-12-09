@@ -1,0 +1,1 @@
+{% assign author_list = include.authors | split: ", " %}{% for author in author_list %}{% if author == "Ann Mary Toms" %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}

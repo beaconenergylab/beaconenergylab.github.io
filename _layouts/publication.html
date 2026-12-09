@@ -1,0 +1,26 @@
+---
+layout: page
+section: Scholarship / Publications
+---
+<p><a href="{{ '/publications/' | relative_url }}">← All publications</a></p>
+<article class="publication-detail">
+  <div class="publication-record">
+    <p class="publication-type">{{ page.type_label | escape }} · {{ page.year }}</p>
+    <p class="publication-authors">{% include publication-authors.html authors=page.authors %}</p>
+    <p class="publication-venue">{{ page.venue | escape }}</p>
+    <p>Research origin: {{ page.origin | escape }}</p>
+    {% include publication-links.html paper=page %}
+  </div>
+  <h2>Overview</h2>
+  <p>{{ page.summary | escape }}</p>
+  {{ content }}
+  {% if page.projects.size > 0 %}
+  <h2>Related research projects</h2>
+  <ul class="area-project-links">{% for slug in page.projects %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<li><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></li>{% endif %}{% endfor %}</ul>
+  {% endif %}
+  {% if page.code_url or page.dataset_url %}
+  <h2>Research resources</h2>
+  {% if page.code_url %}<p><a href="{{ page.code_url | escape }}">Code repository ↗</a></p>{% endif %}
+  {% if page.dataset_url %}<p><a href="{{ page.dataset_url | escape }}">Dataset ↗</a></p>{% endif %}
+  {% endif %}
+</article>

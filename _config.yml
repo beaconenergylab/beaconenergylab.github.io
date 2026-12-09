@@ -10,7 +10,8 @@ collections:
     output: true
     permalink: /research/projects/:name/
   publications:
-    output: false
+    output: true
+    permalink: /publications/:name/
   resources:
     output: false
   articles:
@@ -20,6 +21,8 @@ collections:
     output: true
     permalink: /news/:name/
 defaults:
+  - scope: {path: "", type: publications}
+    values: {layout: publication}
   - scope: {path: "", type: projects}
     values: {layout: project}
   - scope: {path: "", type: articles}

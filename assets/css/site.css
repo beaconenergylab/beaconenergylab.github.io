@@ -39,3 +39,32 @@
 .credential-section .area-project-links a{padding:.5rem .65rem;border-radius:5px}
 .credential-section a{overflow-wrap:anywhere}
 @media(max-width:420px){.founder-credentials{padding:1rem}.credential-list li{grid-template-columns:3rem minmax(0,1fr)}.credential-experience li{grid-template-columns:1fr;gap:.2rem}.credential-experience .credential-date{padding-top:0}.credential-section{padding:1.25rem 0}}
+
+/* Year-grouped publication library */
+.publication-library{max-width:1050px;margin:1.8rem 0 3rem}
+.publication-year{margin:2.2rem 0 2.8rem}
+.publication-year-heading{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem}
+.publication-year-heading h2{font-size:2rem;color:var(--crimson);margin:0;flex-shrink:0}
+.publication-year-rule{height:1px;background:var(--crimson);flex:1}
+.publication-year-count{color:var(--steel);font-size:.8rem;white-space:nowrap}
+.publication-record{border-left:2px solid var(--teal);padding:.2rem 0 .5rem 1.1rem;margin:0 0 1.8rem;min-width:0}
+.publication-record h3{font-size:1.15rem;line-height:1.45;margin:.25rem 0 .55rem}
+.publication-record h3 a{color:var(--navy);text-decoration:none}
+.publication-record h3 a:hover,.publication-record h3 a:focus-visible{color:var(--teal);text-decoration:underline}
+.publication-record p{margin:.2rem 0 .45rem;line-height:1.55}
+.publication-record .publication-type{color:var(--steel);font-size:.8rem}
+.publication-authors,.publication-venue{font-size:.92rem;color:var(--steel)}
+.publication-authors strong{color:var(--navy)}
+.publication-venue{font-style:italic}
+.publication-projects{margin:.65rem 0}
+.publication-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.8rem}
+.publication-action{font:inherit;font-size:.82rem;line-height:1.4;background:white;color:var(--teal);border:1px solid var(--line);border-radius:4px;padding:.42rem .7rem;cursor:pointer;text-decoration:none}
+.publication-action:hover,.publication-action:focus-visible{border-color:var(--teal);background:var(--white)}
+.publication-bibtex{font-size:.8rem;margin:.6rem 0;color:var(--steel)}
+.publication-bibtex pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--navy)}
+.copy-status{font-size:.8rem;color:var(--teal)}
+.publication-detail{max-width:1000px}
+.publication-detail h2{margin-top:2rem}
+@media(max-width:480px){.publication-year-heading{gap:.6rem}.publication-year-heading h2{font-size:1.65rem}.publication-record{padding-left:.8rem}}
+
+.founder-publications-list{margin:0 0 1rem;padding-left:1.15rem}.founder-publications-list li{margin-bottom:.6rem;font-size:.92rem}.founder-publications-list span{color:var(--steel)}

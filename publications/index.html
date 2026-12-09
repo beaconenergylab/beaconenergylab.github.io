@@ -2,7 +2,26 @@
 layout: page
 title: Publications
 section: Scholarship
-summary: Search the BEACON research publication library.
+summary: Journal articles, conference papers and academic research.
 ---
 {% include filter.html label="publications" types="journal:Journal articles|conference:Conference papers|report:Dissertations and reports" %}
-<div data-records>{% assign papers = site.publications | sort: "year" | reverse %}{% for paper in papers %}<article class="record" data-record data-type="{{ paper.type | escape }}"><h2>{{ paper.title | escape }}</h2><p>{{ paper.authors | escape }} · {{ paper.year }} · {{ paper.venue | escape }}</p><p>{{ paper.summary | escape }}</p>{% if paper.doi %}<a href="{{ paper.doi | escape }}">DOI / publisher</a>{% endif %}{% if paper.bibtex %}<details><summary>BibTeX</summary><pre><code>{{ paper.bibtex | escape }}</code></pre></details>{% endif %}</article>{% else %}<p class="empty">Verified publication records will be added during content review.</p>{% endfor %}</div>
+<div class="publication-library" data-records>
+{% assign papers = site.publications | sort: "year" | reverse %}
+{% assign years = papers | group_by: "year" %}
+{% for year in years %}
+<section class="publication-year" data-year-group aria-labelledby="year-{{ year.name }}">
+  <div class="publication-year-heading"><h2 id="year-{{ year.name }}">{{ year.name }}</h2><span class="publication-year-rule"></span><span class="publication-year-count">{{ year.items.size }} {% if year.items.size == 1 %}publication{% else %}publications{% endif %}</span></div>
+  {% for paper in year.items %}
+  <article class="publication-record" data-record data-type="{{ paper.type | escape }}">
+    <p class="publication-type">{{ paper.type_label | escape }}</p>
+    <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
+    <p class="publication-authors">{% include publication-authors.html authors=paper.authors %}</p>
+    <p class="publication-venue">{{ paper.venue | escape }}</p>
+    {% if paper.projects.size > 0 %}<ul class="area-project-links publication-projects" aria-label="Related projects">{% for slug in paper.projects %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<li><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></li>{% endif %}{% endfor %}</ul>{% endif %}
+    {% include publication-links.html paper=paper %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+</div>
+<p class="empty" data-no-results hidden>No matching publications.</p>
