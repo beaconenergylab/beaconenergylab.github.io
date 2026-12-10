@@ -2,6 +2,8 @@
 layout: page
 title: Image credits
 section: About
-summary: Photographs are illustrative and do not depict BEACON-owned facilities or project results.
+summary: Photographs and footage are illustrative and do not depict BEACON-owned facilities or project results.
 ---
 {% for entry in site.data.photos %}{% assign photo = entry[1] %}<article class="record"><h2>{{ photo.title | escape }}</h2><p>Photographer: {{ photo.author | escape }} · <a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a> · <a href="{{ photo.source | escape }}">Original source</a>.</p><p>Displayed with responsive cropping; the hero uses a dark CSS overlay for readability. No affiliation or endorsement is implied.</p></article>{% endfor %}
+
+<article class="record"><h2>Homepage coastal wind farm footage</h2><p>Videographer: Aliceinthealice · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> · <a href="https://commons.wikimedia.org/wiki/File:Albany_Wind_Farm_with_a_coastal_view,_September_2026.webm">Original source</a>.</p><p>Albany Wind Farm with a coastal view, September 2026. Presented as a muted looping background with responsive cropping and a navy overlay; the still preview and original sunset photograph are fallbacks. The footage is illustrative and does not depict BEACON-owned infrastructure or research results.</p></article>

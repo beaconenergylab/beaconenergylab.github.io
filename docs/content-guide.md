@@ -53,3 +53,7 @@ The central photo metadata file is `_data/profile_photos.json`. Upload each appr
 ## Research navigation
 
 The six research area summaries are displayed on the homepage only. The Research page is the project portfolio, retaining its green area tags and individual project pages. The homepage area cards and member interest links use `/research/?area=AREA_ID` to filter the portfolio; `/research/#projects` displays all projects. Keep area IDs and project area assignments consistent in the centralized data. The empty Collaborations section is omitted from the Research page for now; individual project acknowledgment sections remain in place.
+
+## Homepage video hero
+
+The homepage uses a licensed 1920×1080 coastal wind farm clip (Aliceinthealice, CC0) from Wikimedia Commons, loaded from the original media URL. It plays muted, loops inline, includes a pause/play control and is not loaded for reduced-motion or data-saving visitors. The full-HD preview still and original sunset image provide fallbacks. Keep the navy contrast overlay, heading, actions and media credits intact. Prefer a locally hosted optimized WebM/MP4 if the original file is later downloaded and verified; the current version depends on Wikimedia media availability and browser codec support. Verify playback, pause, reduced-motion and mobile behavior before launch.

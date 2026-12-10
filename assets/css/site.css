@@ -140,3 +140,14 @@
 /* Show the selected area only when a visitor follows a filtered portfolio link. */
 .research-project-filter-status{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;margin:0 0 1.2rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .research-project-filter-status p{color:var(--steel);margin:0;font-weight:500}
+
+/* Homepage motion hero; still background remains available if playback is unavailable. */
+.institute-hero .hero-visual{background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Albany_Wind_Farm_with_a_coastal_view%2C_September_2026.webm/1920px-Albany_Wind_Farm_with_a_coastal_view%2C_September_2026.webm.jpg'),url('https://upload.wikimedia.org/wikipedia/commons/6/6c/Sunset-Offshore-Windpark-Borkum-2015_03.jpg');background-size:cover,cover;background-position:center,center 48%;background-color:var(--navy)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:0;pointer-events:none}
+.hero-video.is-visible{opacity:1}
+.institute-hero .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e2238f5 0%,#0e2238eb 25%,#0e2238c9 47%,#0e223845 100%);pointer-events:none}
+.institute-hero .hero-credit{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:.65rem 1rem}
+.hero-motion-toggle{color:#fff;background:#0e2238cf;border:1px solid #d8e1e6a0;border-radius:4px;padding:.3rem .65rem;font-size:.75rem;line-height:1.4}
+.hero-motion-toggle:hover{background:var(--navy)}
+@media(max-width:720px){.institute-hero .hero-visual::after{background:linear-gradient(90deg,#0e2238ed,#0e2238a8)}.institute-hero .hero-credit{gap:.4rem .65rem}}
+@media(prefers-reduced-motion:reduce){.hero-video{opacity:0!important}}
