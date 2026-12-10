@@ -64,3 +64,21 @@ document.querySelectorAll("[data-member-photo-collage]").forEach(gallery=>{
   dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
   dialog.addEventListener("close",()=>{full.removeAttribute("src");if(opener)opener.focus();});
 });
+
+/* Homepage and member research-interest links select a matching project portfolio. */
+const projectPortfolio=document.querySelector("[data-research-projects]");
+if(projectPortfolio){
+  const areaNames=[...document.querySelectorAll("[data-research-area-names] [data-area-id]")];
+  const requested=new URLSearchParams(location.search).get("area")||location.hash.slice(1);
+  const selected=areaNames.find(el=>el.dataset.areaId===requested);
+  if(selected){
+    let count=0;
+    projectPortfolio.querySelectorAll("[data-project-areas]").forEach(card=>{
+      const match=card.dataset.projectAreas.split(/\s+/).includes(requested);card.hidden=!match;if(match)count++;
+    });
+    const status=document.querySelector("[data-research-area-status]");
+    status.querySelector("[data-research-area-label]").textContent=selected.textContent+" · "+count+" project"+(count===1?"":"s");
+    status.hidden=false;
+    document.querySelector("[data-research-area-empty]").hidden=count!==0;
+  }
+}

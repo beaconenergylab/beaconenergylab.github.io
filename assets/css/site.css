@@ -136,3 +136,7 @@
 .member-photo-caption{font-size:.95rem}.member-photo-date{font-size:.8rem;color:var(--line)}
 .member-photo-close{position:absolute;right:.5rem;top:.5rem;z-index:1;border:1px solid #fff8;border-radius:50%;width:2.5rem;height:2.5rem;background:var(--navy);color:white;font-size:1.6rem;line-height:1}
 @media(max-width:850px){.member-profile-with-photos{grid-template-columns:1fr;grid-template-areas:"bio" "photos" "details";grid-template-rows:auto auto auto;gap:1.2rem}.member-photo-collage{width:min(100%,460px);margin-inline:auto;padding:0}.member-profile-details .profile-tabs{margin-top:.5rem}}
+
+/* Show the selected area only when a visitor follows a filtered portfolio link. */
+.research-project-filter-status{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;margin:0 0 1.2rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.research-project-filter-status p{color:var(--steel);margin:0;font-weight:500}

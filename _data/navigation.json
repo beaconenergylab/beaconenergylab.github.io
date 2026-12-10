@@ -20,16 +20,8 @@
     "title": "Research",
     "items": [
       {
-        "title": "Research Areas",
-        "url": "/research/#areas"
-      },
-      {
         "title": "Research Projects",
         "url": "/research/#projects"
-      },
-      {
-        "title": "Collaborations",
-        "url": "/research/#collaborations"
       }
     ]
   },

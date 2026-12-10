@@ -66,14 +66,14 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
     <section id="profile-panel-research" class="credential-section profile-tab-panel" aria-labelledby="profile-tab-research">
 <h3 id="founder-interests">Research Interests</h3>
     <ul class="area-project-links" aria-label="Research interests">
-<li><a href="{{ '/research/#power' | relative_url }}">Microgrids</a></li>
-<li><a href="{{ '/research/#power' | relative_url }}">Power Systems</a></li>
-<li><a href="{{ '/research/#renewables' | relative_url }}">Renewable Energy</a></li>
-<li><a href="{{ '/research/#storage' | relative_url }}">Energy Storage</a></li>
-<li><a href="{{ '/research/#intelligence' | relative_url }}">Mathematical Optimization</a></li>
-<li><a href="{{ '/research/#intelligence' | relative_url }}">Artificial Intelligence</a></li>
-<li><a href="{{ '/research/#water' | relative_url }}">Water–Energy Nexus</a></li>
-<li><a href="{{ '/research/#digital' | relative_url }}">Sustainable Data Centers</a></li>
+<li><a href="{{ '/research/?area=power' | relative_url }}">Microgrids</a></li>
+<li><a href="{{ '/research/?area=power' | relative_url }}">Power Systems</a></li>
+<li><a href="{{ '/research/?area=renewables' | relative_url }}">Renewable Energy</a></li>
+<li><a href="{{ '/research/?area=storage' | relative_url }}">Energy Storage</a></li>
+<li><a href="{{ '/research/?area=intelligence' | relative_url }}">Mathematical Optimization</a></li>
+<li><a href="{{ '/research/?area=intelligence' | relative_url }}">Artificial Intelligence</a></li>
+<li><a href="{{ '/research/?area=water' | relative_url }}">Water–Energy Nexus</a></li>
+<li><a href="{{ '/research/?area=digital' | relative_url }}">Sustainable Data Centers</a></li>
     </ul>
 <hr class="profile-tab-divider">
 <h3>Research Projects</h3>

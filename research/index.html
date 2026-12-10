@@ -4,6 +4,8 @@ title: Research
 section: Research
 summary: Interdisciplinary research across energy systems, intelligent methods and integrated infrastructure.
 ---
-<h2 id="areas">Research areas</h2><div class="area-grid">{% for area in site.data.areas %}<article class="area-card" id="{{ area.id }}"><h3>{{ area.title | escape }}</h3><p>{{ area.summary | escape }}</p><div class="area-related"><p class="area-related-label">Related projects</p><ul class="area-project-links" aria-label="Projects in {{ area.title | escape }}">{% for project in site.projects %}{% if project.areas contains area.id %}<li><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></li>{% endif %}{% endfor %}</ul></div></article>{% endfor %}</div>
-<h2 id="projects">Research projects</h2><div class="project-grid">{% assign projects = site.projects | sort: "order" %}{% for project in projects %}{% include project-card.html project=project %}{% endfor %}</div>
-<h2 id="collaborations">Collaborations</h2><p>Confirmed project collaborators and institutional acknowledgments will be added during content review.</p>
+<h2 id="projects">Research projects</h2>
+<div class="research-project-filter-status" data-research-area-status hidden><p aria-live="polite"><span data-research-area-label></span></p><a href="{{ '/research/#projects' | relative_url }}">View all research projects →</a></div>
+<div class="project-grid" data-research-projects>{% assign projects = site.projects | sort: "order" %}{% for project in projects %}{% include project-card.html project=project %}{% endfor %}</div>
+<p class="empty" data-research-area-empty hidden>No projects are currently listed for this research area.</p>
+<div hidden data-research-area-names>{% for area in site.data.areas %}<span data-area-id="{{ area.id | escape }}">{{ area.title | escape }}</span>{% endfor %}</div>
