@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: member-profile
+member_id: ann-mary-toms
 title: Ann Mary Toms
 section: People / Founder
 summary: Founder, BEACON Lab
@@ -29,6 +30,7 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
 
 **Welcome to BEACON Lab. Let's explore what's possible!**
 
+<!-- PROFILE_TABS_START -->
 <div class="profile-tabs" data-profile-tabs>
   <nav class="profile-tab-bar" aria-label="Academic profile sections">
     <a id="profile-tab-education" class="profile-tab" href="#profile-panel-education">Education</a>

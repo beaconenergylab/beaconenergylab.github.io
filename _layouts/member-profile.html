@@ -1,0 +1,16 @@
+---
+layout: page
+---
+{% assign approved_photos = site.data.profile_photos | where: "approved", true %}
+{% assign member_photos = approved_photos | where_exp: "photo", "photo.member_ids contains page.member_id" | sort: "date" | reverse %}
+{% assign photo_limit = page.photo_limit | default: 5 | at_least: 1 | at_most: 7 %}
+{% if page.member_id and member_photos.size > 0 %}
+  {% assign profile_parts = content | split: "<!-- PROFILE_TABS_START -->" %}
+  <div class="member-profile-with-photos">
+    <div class="member-profile-bio">{{ profile_parts[0] }}</div>
+    {% include member-photo-collage.html photos=member_photos photo_limit=photo_limit %}
+    {% if profile_parts.size > 1 %}<div class="member-profile-details">{{ profile_parts[1] }}</div>{% endif %}
+  </div>
+{% else %}
+  {{ content }}
+{% endif %}

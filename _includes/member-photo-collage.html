@@ -1,0 +1,18 @@
+{% assign displayed_photos = include.photos | slice: 0, include.photo_limit %}
+<aside class="member-photo-collage" aria-label="Recent photographs" data-member-photo-collage>
+  <div class="member-photo-grid">
+    {% for photo in displayed_photos %}
+    {% assign full_photo = photo.image | relative_url %}
+    {% assign thumb_photo = photo.thumbnail | default: photo.image | relative_url %}
+    <a class="member-photo-tile{% if forloop.first %} member-photo-feature{% endif %}{% if forloop.last and forloop.index > 1 and displayed_photos.size == 2 %} member-photo-wide{% endif %}" href="{{ full_photo | escape }}" data-member-photo data-caption="{{ photo.caption | escape }}" data-date="{{ photo.date | date: '%B %d, %Y' | escape }}" data-alt="{{ photo.alt | escape }}" aria-label="Enlarge photo: {{ photo.alt | escape }}">
+      <img src="{{ thumb_photo | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async"{% if photo.position %} style="object-position: {{ photo.position | escape }}"{% endif %}>
+    </a>
+    {% endfor %}
+  </div>
+  <dialog class="member-photo-dialog" aria-label="Enlarged photograph">
+    <div class="member-photo-viewer">
+      <button class="member-photo-close" type="button" aria-label="Close photograph" autofocus>×</button>
+      <figure><img class="member-photo-full" alt=""><figcaption><span class="member-photo-caption"></span><time class="member-photo-date"></time></figcaption></figure>
+    </div>
+  </dialog>
+</aside>

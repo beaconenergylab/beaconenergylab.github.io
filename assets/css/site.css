@@ -114,3 +114,25 @@
 .profile-research-item{border-left:2px solid var(--teal);padding:.15rem 0 .3rem .85rem}
 .profile-research-item h4 a{color:var(--navy)}
 @media(max-width:600px){.profile-tab{font-size:.82rem;padding:.65rem .75rem}.profile-tabs{margin-top:1.8rem}.profile-tabs .profile-tab-content{padding:1rem}}
+
+/* Member photo memories: intentionally no visible heading. */
+.member-profile-with-photos{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);grid-template-areas:"bio photos" "details photos";grid-template-rows:auto 1fr;column-gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.member-profile-bio{grid-area:bio;min-width:0}.member-profile-bio>p{max-width:80ch}.member-profile-bio>h2{font-size:1.8rem;margin-top:2.2rem}
+.member-profile-details{grid-area:details;min-width:0}.member-profile-details .profile-tabs{margin-top:1.5rem}
+.member-photo-collage{grid-area:photos;min-width:0;padding-top:.4rem}
+.member-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.member-photo-tile{display:block;position:relative;min-width:0;aspect-ratio:1/1;border:4px solid #fff;border-radius:7px;overflow:hidden;background:var(--white);box-shadow:0 2px 9px #0e22381c}
+.member-photo-tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.member-photo-feature,.member-photo-wide{grid-column:1/-1;aspect-ratio:16/10}
+.member-photo-tile:hover{box-shadow:0 3px 12px #0e223833}
+.member-photo-tile:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.member-photo-dialog{padding:0;border:0;border-radius:10px;background:var(--navy);color:#fff;width:min(92vw,1000px);max-width:92vw;max-height:92vh;overflow:auto}
+.member-photo-dialog:not([open]){display:none}
+.member-photo-dialog::backdrop{background:#0e2238d9}
+.member-photo-viewer{position:relative;padding:1rem}
+.member-photo-viewer figure{margin:0;display:grid;gap:.8rem}
+.member-photo-full{display:block;width:auto;height:auto;max-width:100%;max-height:74vh;object-fit:contain;margin-inline:auto;border-radius:4px}
+.member-photo-viewer figcaption{display:flex;flex-direction:column;gap:.15rem;line-height:1.5;padding:0 .3rem .2rem}
+.member-photo-caption{font-size:.95rem}.member-photo-date{font-size:.8rem;color:var(--line)}
+.member-photo-close{position:absolute;right:.5rem;top:.5rem;z-index:1;border:1px solid #fff8;border-radius:50%;width:2.5rem;height:2.5rem;background:var(--navy);color:white;font-size:1.6rem;line-height:1}
+@media(max-width:850px){.member-profile-with-photos{grid-template-columns:1fr;grid-template-areas:"bio" "photos" "details";grid-template-rows:auto auto auto;gap:1.2rem}.member-photo-collage{width:min(100%,460px);margin-inline:auto;padding:0}.member-profile-details .profile-tabs{margin-top:.5rem}}

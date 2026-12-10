@@ -48,3 +48,19 @@ document.querySelectorAll("[data-profile-tabs]").forEach(root=>{
   });
   window.addEventListener("hashchange",()=>{const i=matchHash();if(i>=0)activate(i);});
 });
+
+/* Same-page photo viewer; native dialog keeps focus inside and Escape closes. */
+document.querySelectorAll("[data-member-photo-collage]").forEach(gallery=>{
+  const dialog=gallery.querySelector(".member-photo-dialog"),full=gallery.querySelector(".member-photo-full"),caption=gallery.querySelector(".member-photo-caption"),date=gallery.querySelector(".member-photo-date");
+  if(!dialog||typeof dialog.showModal!=="function"||!full||!caption||!date)return;
+  const close=gallery.querySelector(".member-photo-close");let opener=null;
+  gallery.querySelectorAll("[data-member-photo]").forEach(tile=>tile.addEventListener("click",event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();opener=tile;
+    full.src=tile.href;full.alt=tile.dataset.alt||"";caption.textContent=tile.dataset.caption||"";date.textContent=tile.dataset.date||"";
+    dialog.showModal();
+  }));
+  close.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  dialog.addEventListener("close",()=>{full.removeAttribute("src");if(opener)opener.focus();});
+});
