@@ -22,7 +22,7 @@ summary: A guiding light for clean energy networks.
         <p class="about-independence">BEACON is being developed as an independent research platform, not as an official university laboratory. Earlier research is presented with appropriate credit to its originating institutions and collaborators.</p>
       </div>
       <div class="about-identity">
-        <img class="about-mark" src="{{ '/assets/images/beacon-mark.png' | relative_url }}" alt="BEACON Lab lighthouse emblem with renewable energy elements" loading="lazy">
+        <img class="about-mark" src="{{ '/assets/images/logo-full.svg' | relative_url }}" alt="BEACON Lab lighthouse emblem with renewable energy elements" loading="lazy">
       </div>
     </div>
   </section>

@@ -61,3 +61,7 @@ The homepage uses a licensed 1920×1080 coastal wind farm clip (Aliceinthealice,
 ## About BEACON
 
 The About page includes Mission & Vision, Our Story (official lighthouse mark only, without a duplicate wordmark or acronym breakdown), Research Philosophy (six principles), and Our Commitment to Researchers. Preserve the independent-platform disclosure and appropriate attribution for earlier research. The commitment describes the intended future research culture rather than an existing student program. The page uses the same shared navy page banner as the rest of the website.
+
+## Official logo assets
+
+Use the original uploaded vector `assets/images/logo-full.svg` for the light masthead and About page lighthouse emblem. The square `avatar-lamp.svg` is the favicon, with `avatar-lamp.png` as a raster fallback. Retain original brand assets unchanged. Do not use enlarged screenshots or the legacy raster mark for new logo placements.
