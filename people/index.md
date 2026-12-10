@@ -1,15 +1,11 @@
 ---
-layout: default
+layout: page
 title: People
 section: People
 summary: The people of BEACON Lab.
 permalink: /people/
 ---
-<section class="people-hero">
-  <div class="wrap people-hero-inner"><div><h1>People</h1><p>The people of BEACON Lab.</p></div></div>
-  <div class="wrap people-hero-credit"><a href="{{ '/image-credits/' | relative_url }}">Illustrative photograph · Image credits</a></div>
-</section>
-<div class="wrap content people-directory">
+<div class="people-directory">
   <section class="people-section" aria-labelledby="founder">
     <div class="people-section-heading"><h2 id="founder">Founder</h2><span aria-hidden="true"></span></div>
     <div class="people-feature-grid">
