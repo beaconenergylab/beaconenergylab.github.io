@@ -17,8 +17,11 @@ summary: A guiding light for clean energy networks.
     <div class="about-story-grid">
       <div class="about-story-copy">
         <h3 class="about-story-lead">Every great discovery begins with a question.</h3>
-        <p>BEACON was conceived from the belief that the most interesting engineering challenges rarely exist within the boundaries of a single discipline. Energy, water, computation and intelligent decision-making are increasingly interconnected, and the solutions we develop must reflect that reality.</p>
-        <p>The lighthouse at the heart of our identity symbolizes guidance, discovery and direction. Its renewable energy elements reflect our research roots, while its light represents the pursuit of knowledge and possibilities beyond the horizon.</p>
+        <p>What happens when an energy engineer starts asking questions about water, artificial intelligence, computing and everything in between? Well, things get a little complicated, but that's where the fun begins!</p>
+        <p>BEACON Lab was born from the belief that the most interesting engineering problems rarely fit neatly into a single discipline. Why study systems in isolation when we can explore what happens when they work together? Sometimes, the most exciting discoveries happen in the spaces between disciplines.</p>
+        <p>Our name, <strong>BEACON</strong>, stands for <strong>Bridging Energy, AI &amp; Control for Optimal Networks</strong>. And yes, there's a story behind the lighthouse too! It represents guidance, curiosity and the pursuit of knowledge. The wind turbine, light and waves reflect our roots in renewable energy research and our desire to explore beyond familiar horizons.</p>
+        <p>At BEACON, we embrace complicated problems, unexpected connections and the occasional ambitious <em>"What if?"</em> that turns into an entirely new research project.</p>
+        <p>After all, where's the fun in engineering if we already know all the answers?</p>
         <p class="about-independence">BEACON is being developed as an independent research platform, not as an official university laboratory. Earlier research is presented with appropriate credit to its originating institutions and collaborators.</p>
       </div>
       <div class="about-identity">
