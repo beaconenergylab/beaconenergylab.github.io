@@ -2,6 +2,7 @@
 title: "Analysis of Learning-based Offshore Wind Power Prediction Models with Various Feature Combinations"
 slug: "offshore-wind-prediction-2025"
 year: 2025
+publication_order: 202501
 type: "conference"
 type_label: "Conference paper"
 authors: "Linhan Fang, Fan Jiang, Ann Mary Toms, Xingpeng Li"

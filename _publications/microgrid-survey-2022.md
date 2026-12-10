@@ -2,6 +2,7 @@
 title: "Design and Control Issues of Microgrids: A Survey"
 slug: "microgrid-survey-2022"
 year: 2022
+publication_order: 202201
 type: "journal"
 type_label: "Journal article"
 authors: "Ann Mary Toms, Abdalla Ismail Alzarooni"

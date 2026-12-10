@@ -2,6 +2,7 @@
 title: "WAKE-NET: A 3D-wake-aware economic turbine layout and cabling optimization framework for multi-capacity multi-hub-height wind farms serving grid-scale and industrial power systems"
 slug: "wake-net-2026"
 year: 2026
+publication_order: 202601
 type: "journal"
 type_label: "Journal article"
 authors: "Ann Mary Toms, Xingpeng Li"

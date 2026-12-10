@@ -65,3 +65,7 @@ The About page includes Mission & Vision, Our Story (official lighthouse mark on
 ## Official logo assets
 
 Use the original uploaded vector `assets/images/logo-full.svg` for the light masthead and About page lighthouse emblem. The square `avatar-lamp.svg` is the favicon, with `avatar-lamp.png` as a raster fallback. Retain original brand assets unchanged. Do not use enlarged screenshots or the legacy raster mark for new logo placements.
+
+## Publication chronology
+
+Every publication has a numeric `publication_order` key: four-digit publication year followed by a within-year sequence number (higher means more recent, not a month). Use the verified relative chronology when assigning new keys and keep the visible year and citation metadata unchanged. The homepage, library, project-related publication lists and member publication lists sort descending by this key. In 2023 CORS precedes the master's thesis.

@@ -2,6 +2,7 @@
 title: "Frequency Control of Microgrid Network using Intelligent Techniques – ANN, PSO and ANFIS"
 slug: "microgrid-frequency-control-2023"
 year: 2023
+publication_order: 202301
 type: "report"
 type_label: "Master's thesis"
 authors: "Ann Mary Toms"

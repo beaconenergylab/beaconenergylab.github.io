@@ -20,7 +20,7 @@ summary: Journal articles, conference papers and academic research.
   <div class="publication-filter-footer"><p data-filter-count aria-live="polite">{{ site.publications.size }} of {{ site.publications.size }} academic works</p><button type="reset" class="publication-clear" hidden>Clear filters</button></div>
 </form>
 <div class="publication-library" data-records>
-{% assign papers = site.publications | sort: "year" | reverse %}
+{% assign papers = site.publications | sort: "publication_order" | reverse %}
 {% assign years = papers | group_by: "year" %}
 {% for year in years %}
 <section class="publication-year" data-year-group aria-labelledby="year-{{ year.name }}">
