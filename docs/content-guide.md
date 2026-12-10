@@ -60,4 +60,4 @@ The homepage uses a licensed 1920×1080 coastal wind farm clip (Aliceinthealice,
 
 ## About BEACON
 
-The About page includes Mission & Vision, Our Story (official mark and acronym), Research Philosophy (six principles), and Our Commitment to Researchers. Preserve the independent-platform disclosure and appropriate attribution for earlier research. The commitment describes the intended future research culture rather than an existing student program. The page uses the same shared navy page banner as the rest of the website.
+The About page includes Mission & Vision, Our Story (official lighthouse mark only, without a duplicate wordmark or acronym breakdown), Research Philosophy (six principles), and Our Commitment to Researchers. Preserve the independent-platform disclosure and appropriate attribution for earlier research. The commitment describes the intended future research culture rather than an existing student program. The page uses the same shared navy page banner as the rest of the website.

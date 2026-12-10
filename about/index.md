@@ -23,9 +23,6 @@ summary: A guiding light for clean energy networks.
       </div>
       <div class="about-identity">
         <img class="about-mark" src="{{ '/assets/images/beacon-mark.png' | relative_url }}" alt="BEACON Lab lighthouse emblem with renewable energy elements" loading="lazy">
-        <h3 class="about-wordmark">BEACON <span>Lab</span></h3>
-        <dl class="about-acronym"><div><dt>B</dt><dd>Bridging</dd></div><div><dt>E</dt><dd>Energy</dd></div><div><dt>A</dt><dd>AI</dd></div><div><dt>C</dt><dd>Control</dd></div><div><dt>O</dt><dd>Optimal</dd></div><div><dt>N</dt><dd>Networks</dd></div></dl>
-        <p class="about-expansion">Bridging Energy, AI &amp; Control for Optimal Networks</p>
       </div>
     </div>
   </section>
