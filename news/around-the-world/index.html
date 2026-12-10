@@ -46,7 +46,6 @@ permalink: /news/around-the-world/
 {% for slug in event.project_slugs %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<p>Research: <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></p>{% endif %}{% endfor %}
 {% for slug in event.publication_slugs %}{% assign paper = site.publications | where: "slug", slug | first %}{% if paper %}<p>Publication: <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></p>{% endif %}{% endfor %}
 {% if event.news_url %}<p><a href="{{ event.news_url | relative_url }}">Conference highlights →</a></p>{% endif %}
-{% if event.source %}<p><a href="{{ event.source | escape }}">Conference details</a></p>{% endif %}
 </div>
 {% if event.photo_id %}{% assign event_photo = site.data.profile_photos | where: "approved", true | where: "id", event.photo_id | first %}{% if event_photo %}<img class="conference-photo" src="{{ event_photo.thumbnail | default: event_photo.image | relative_url }}" alt="{{ event_photo.alt | escape }}" loading="lazy">{% endif %}{% endif %}
 </article>
