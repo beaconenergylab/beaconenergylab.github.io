@@ -4,6 +4,6 @@ title: News & Impact
 section: Updates
 summary: Research milestones, awards, presentations and outreach.
 ---
-<p><a href="{{ '/blog/' | relative_url }}">Visit the Research Blog →</a></p>
+<div class="news-explore-links"><a href="{{ '/blog/' | relative_url }}">Visit the Research Blog →</a><a href="{{ '/news/around-the-world/' | relative_url }}">BEACON Around the World →</a></div>
 {% include filter.html label="news" types="news:News|award:Awards & recognition|talk:Talks & outreach" %}
 <div data-records>{% assign entries = site.news | sort: "date" | reverse %}{% for item in entries %}<article class="record" data-record data-type="{{ item.type | escape }}"><p class="eyebrow">{{ item.date | date: "%B %Y" }}</p><h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2><p>{{ item.summary | escape }}</p></article>{% else %}<p class="empty">Verified news and milestones will be added during content review.</p>{% endfor %}</div>

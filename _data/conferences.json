@@ -1,0 +1,48 @@
+[
+  {
+    "id": "pes-td-2026",
+    "name": "IEEE PES Transmission & Distribution Conference & Exposition",
+    "date": "2026-05-04",
+    "date_label": "May 4–7, 2026",
+    "year": 2026,
+    "city": "Chicago, Illinois",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 41.8781,
+    "longitude": -87.6298,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grids Lab, University of Houston",
+    "summary": "Ann Mary Toms participated in the student poster session.",
+    "source": "https://ieeet-d.org/2026-chicago/program-special-events/student-program/",
+    "approved": true
+  },
+  {
+    "id": "naps-2023",
+    "name": "55th North American Power Symposium (NAPS)",
+    "date": "2023-10-15",
+    "date_label": "October 15–17, 2023",
+    "year": 2023,
+    "city": "Asheville, North Carolina",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 35.5951,
+    "longitude": -82.5515,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grids Lab, University of Houston",
+    "summary": "Ann Mary Toms presented Optimal Sizing of On-Site Renewable Resources for Offshore Microgrids.",
+    "publication_slugs": [
+      "cors-2023"
+    ],
+    "project_slugs": [
+      "cors"
+    ],
+    "source": "https://www.wcu.edu/engage/professional-enrichment/conferences-and-community-classes/naps-2023/index.aspx",
+    "approved": true
+  }
+]

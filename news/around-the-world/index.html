@@ -1,0 +1,55 @@
+---
+layout: page
+title: BEACON Around the World
+section: News & Impact
+summary: Sharing knowledge, connecting researchers and exploring new horizons.
+conference_map: true
+permalink: /news/around-the-world/
+---
+{% assign events = site.data.conferences | where: "approved", true | sort: "date" | reverse %}
+{% assign years = events | map: "year" | uniq | sort | reverse %}
+{% assign countries = events | map: "country" | uniq %}
+{% assign continents = events | map: "continent" | uniq %}
+<div class="conference-journey" data-conference-journey>
+<p><a href="{{ '/news/' | relative_url }}">← News &amp; Impact</a></p>
+<div class="conference-stats" aria-label="Conference attendance statistics">
+<div><strong data-stat="events">{{ events.size }}</strong><span>Conferences</span></div>
+<div><strong data-stat="countries">{{ countries.size }}</strong><span>Countries</span></div>
+<div><strong data-stat="continents">{{ continents.size }}</strong><span>Continents</span></div>
+</div>
+<p class="conference-context">Explore the conference journeys of our researchers, including the founder's earlier academic work. Historical entries retain their original affiliations and are not BEACON Lab activities.</p>
+<div class="conference-controls" data-conference-controls hidden>
+<div><label for="conference-year">Year</label><select id="conference-year"><option value="">All years</option>{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>
+<div><label for="conference-member">Researcher</label><select id="conference-member"><option value="">All researchers</option>{% for member in site.data.members %}{% assign attending = events | where_exp: "event", "event.member_ids contains member.id" %}{% if attending.size > 0 %}<option value="{{ member.id | escape }}">{{ member.name | escape }}</option>{% endif %}{% endfor %}</select></div>
+<div><label for="conference-era">Timeline</label><select id="conference-era"><option value="">All conferences</option><option value="beacon">BEACON era</option><option value="historical">Pre-BEACON</option></select></div>
+<div><label for="conference-query">Conference</label><input id="conference-query" type="search" placeholder="Name or location"></div>
+<button type="button" class="button secondary" data-conference-reset>Reset filters</button>
+</div>
+<div class="conference-map-frame">
+<div id="conference-map" class="conference-map" role="region" aria-label="Interactive map of conference attendance" hidden></div>
+<p class="conference-map-fallback" data-conference-map-fallback>Interactive map unavailable. Conference details are listed below.</p>
+</div>
+<div class="conference-legend"><span><i class="conference-dot beacon"></i>BEACON era</span><span><i class="conference-dot historical"></i>Pre-BEACON academic journey</span></div>
+{% if events.size == 0 %}<p>Conference locations will appear here as our researchers share their work.</p>{% endif %}
+<p class="empty" data-conference-no-results hidden>No conferences match these filters.</p>
+<h2>Conference journey</h2>
+<div class="conference-records">
+{% for event in events %}
+<article id="conference-{{ event.id | escape }}" class="conference-record" data-conference-record data-year="{{ event.year }}" data-members="{{ event.member_ids | join: ' ' | escape }}" data-era="{{ event.era | escape }}" data-lat="{{ event.latitude }}" data-lng="{{ event.longitude }}" data-country="{{ event.country | escape }}" data-continent="{{ event.continent | escape }}">
+<div class="conference-record-content">
+<p class="eyebrow">{{ event.date_label | escape }} · {% if event.era == "historical" %}PRE-BEACON{% else %}BEACON ERA{% endif %}</p>
+<h3>{{ event.name | escape }}</h3>
+<p class="conference-place">{{ event.city | escape }}, {{ event.country | escape }}</p>
+{% if event.affiliation %}<p class="conference-affiliation">Affiliation at time of attendance: {{ event.affiliation | escape }}</p>{% endif %}
+<p><strong>Attending researchers:</strong> {% for member_id in event.member_ids %}{% assign member = site.data.members | where: "id", member_id | first %}{% if member %}<a href="{{ member.profile_url | relative_url }}">{{ member.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}</p>
+{% if event.summary %}<p>{{ event.summary | escape }}</p>{% endif %}
+{% for slug in event.project_slugs %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<p>Research: <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></p>{% endif %}{% endfor %}
+{% for slug in event.publication_slugs %}{% assign paper = site.publications | where: "slug", slug | first %}{% if paper %}<p>Publication: <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></p>{% endif %}{% endfor %}
+{% if event.news_url %}<p><a href="{{ event.news_url | relative_url }}">Conference highlights →</a></p>{% endif %}
+{% if event.source %}<p><a href="{{ event.source | escape }}">Conference details</a></p>{% endif %}
+</div>
+{% if event.photo_id %}{% assign event_photo = site.data.profile_photos | where: "approved", true | where: "id", event.photo_id | first %}{% if event_photo %}<img class="conference-photo" src="{{ event_photo.thumbnail | default: event_photo.image | relative_url }}" alt="{{ event_photo.alt | escape }}" loading="lazy">{% endif %}{% endif %}
+</article>
+{% endfor %}
+</div>
+</div>

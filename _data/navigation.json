@@ -123,6 +123,10 @@
       {
         "title": "Talks & Outreach",
         "url": "/news/?type=talk"
+      },
+      {
+        "title": "BEACON Around the World",
+        "url": "/news/around-the-world/"
       }
     ]
   },
