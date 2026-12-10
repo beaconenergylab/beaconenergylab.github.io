@@ -151,3 +151,38 @@
 .hero-motion-toggle:hover{background:var(--navy)}
 @media(max-width:720px){.institute-hero .hero-visual::after{background:linear-gradient(90deg,#0e2238ed,#0e2238a8)}.institute-hero .hero-credit{gap:.4rem .65rem}}
 @media(prefers-reduced-motion:reduce){.hero-video{opacity:0!important}}
+
+/* About BEACON: editorial identity, values and researcher commitment. */
+.about-page{max-width:1180px;margin-inline:auto}
+.about-section{margin-bottom:3.8rem}.about-section:last-child{margin-bottom:0}
+.about-section-heading{display:flex;gap:1.1rem;align-items:center;margin-bottom:1.5rem}
+.about-section-heading h2{font-size:clamp(1.65rem,3vw,2.15rem);margin:0;flex-shrink:0;max-width:100%}
+.about-section-heading>span{height:2px;background:var(--crimson);flex:1;min-width:0}
+.about-mission-grid,.about-story-grid,.about-values-grid{display:grid;gap:1.25rem;align-items:stretch}
+.about-mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-principle,.about-value{border:1px solid var(--line);background:#fff;border-radius:5px;padding:clamp(1.1rem,2.2vw,1.7rem);min-width:0}
+.about-principle{border-left:3px solid var(--teal)}
+.about-principle h3,.about-value h3{margin:.65rem 0 .65rem;font-size:1.2rem}
+.about-principle p,.about-value p{margin:0;line-height:1.7}
+.about-icon{display:block;width:31px;height:31px;color:var(--teal)}
+.about-story-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:clamp(1.5rem,4vw,3.2rem)}
+.about-story-lead{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.25;max-width:25ch;margin:.15rem 0 1rem}
+.about-story-copy p{max-width:70ch}
+.about-independence{color:var(--steel);font-size:.92rem;border-left:2px solid var(--teal);padding:.25rem 0 .25rem .85rem}
+.about-identity{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:1.45rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.about-mark{display:block;width:auto;height:148px;object-fit:contain;margin-bottom:.8rem}
+.about-wordmark{font-size:1.65rem;margin:.1rem 0 1rem}.about-wordmark span{color:var(--crimson)}
+.about-acronym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:300px;gap:.5rem .8rem;margin:0;text-align:left}
+.about-acronym div{display:flex;gap:.55rem;align-items:baseline}.about-acronym dt{font:700 1.25rem var(--head);color:var(--crimson);width:1.15rem;flex-shrink:0}.about-acronym dd{margin:0;font-size:.9rem}
+.about-expansion{font-size:.8rem;color:var(--steel);margin:1rem 0 0;line-height:1.5}
+.about-values-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about-value p{color:var(--steel);font-size:.92rem}
+.about-commitment{border-left:3px solid var(--teal);background:var(--white);padding:clamp(1.1rem,3vw,2rem)}
+.about-commitment h3{font-size:1.5rem;margin:0 0 .8rem}
+.about-commitment>p{max-width:85ch}
+.about-commitment-list{list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:1rem 1.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-commitment-list li{border-top:1px solid var(--line);padding:.8rem 0 0;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.about-commitment-list strong{color:var(--navy);font-size:.95rem}.about-commitment-list span{font-size:.9rem;color:var(--steel)}
+.about-commitment-end{font-weight:600;margin:1.3rem 0 0}
+@media(max-width:780px){.about-story-grid,.about-mission-grid{grid-template-columns:1fr}.about-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-identity{max-width:460px;width:100%;justify-self:center}.about-section{margin-bottom:2.7rem}.about-section-heading h2{flex-shrink:1}.about-section-heading{gap:.75rem}}
+@media(max-width:480px){.about-values-grid,.about-commitment-list{grid-template-columns:1fr}.about-section-heading{align-items:center}.about-section-heading h2{font-size:1.55rem}.about-section-heading>span{min-width:15px}.about-acronym{column-gap:.5rem}}

@@ -57,3 +57,7 @@ The six research area summaries are displayed on the homepage only. The Research
 ## Homepage video hero
 
 The homepage uses a licensed 1920×1080 coastal wind farm clip (Aliceinthealice, CC0) from Wikimedia Commons, loaded from the original media URL. It plays muted, loops inline, includes a pause/play control and is not loaded for reduced-motion or data-saving visitors. The full-HD preview still and original sunset image provide fallbacks. Keep the navy contrast overlay, heading, actions and media credits intact. Prefer a locally hosted optimized WebM/MP4 if the original file is later downloaded and verified; the current version depends on Wikimedia media availability and browser codec support. Verify playback, pause, reduced-motion and mobile behavior before launch.
+
+## About BEACON
+
+The About page includes Mission & Vision, Our Story (official mark and acronym), Research Philosophy (six principles), and Our Commitment to Researchers. Preserve the independent-platform disclosure and appropriate attribution for earlier research. The commitment describes the intended future research culture rather than an existing student program. The page uses the same shared navy page banner as the rest of the website.
