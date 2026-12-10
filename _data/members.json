@@ -3,6 +3,9 @@
     "id": "ann-mary-toms",
     "name": "Ann Mary Toms",
     "role": "Founder",
-    "profile_url": "/people/#founder"
+    "profile_url": "/people/ann-mary-toms/",
+    "directory_group": "founder",
+    "directory_summary": "Renewable energy systems, microgrids, wind farm optimization, integrated water–energy systems and AI-enabled energy systems.",
+    "avatar": "person"
   }
 ]

@@ -1,0 +1,11 @@
+<article class="people-card{% if include.horizontal %} people-card-horizontal{% endif %}{% if include.placeholder %} people-card-placeholder{% endif %}">
+  <div class="people-card-media">
+    {% if include.person.photo %}<img src="{{ include.person.photo | relative_url }}" alt="{{ include.person.name | escape }}" loading="lazy">{% else %}{% include people-avatar.html kind=include.person.avatar %}{% endif %}
+  </div>
+  <div class="people-card-body">
+    <h3>{% if include.person.profile_url and include.placeholder != true %}<a href="{{ include.person.profile_url | relative_url }}">{{ include.person.name | escape }}</a>{% else %}{{ include.person.name | escape }}{% endif %}</h3>
+    <p class="people-card-role">{{ include.person.role | escape }}{% unless include.placeholder %}, BEACON Lab{% endunless %}</p>
+    {% if include.person.directory_summary %}<p class="people-card-summary">{{ include.person.directory_summary | escape }}</p>{% elsif include.person.summary %}<p class="people-card-summary">{{ include.person.summary | escape }}</p>{% endif %}
+    {% if include.placeholder %}<span class="people-card-status">Future member · Placeholder</span>{% elsif include.person.profile_url %}<a class="people-card-bio" href="{{ include.person.profile_url | relative_url }}" aria-label="Full bio of {{ include.person.name | escape }}">Full Bio <span aria-hidden="true">→</span></a>{% endif %}
+  </div>
+</article>

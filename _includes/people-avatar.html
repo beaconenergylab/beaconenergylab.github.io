@@ -1,0 +1,5 @@
+<svg class="people-avatar-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+{% if include.kind == 'graduate' %}<path fill="currentColor" d="M60 14 9 32l51 19 41-15v24h5V32L60 14Z"/><path fill="currentColor" d="M36 48v11c0 15 10 26 24 26s24-11 24-26V48l-24 9-24-9ZM19 113c0-18 13-29 29-33 4 5 8 8 12 8s8-3 12-8c16 4 29 15 29 33H19Z"/>
+{% elsif include.kind == 'computer' %}<rect x="15" y="20" width="90" height="65" rx="5" stroke="currentColor" stroke-width="6"/><path d="m46 39-14 13 14 13m28-26 14 13-14 13M65 35 55 70" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M48 85h24l4 12h29v7H15v-7h29l4-12Z"/>
+{% else %}<circle cx="60" cy="37" r="22" fill="currentColor"/><path fill="currentColor" d="M14 112v-7c0-24 20-41 46-41s46 17 46 41v7H14Z"/>{% endif %}
+</svg>

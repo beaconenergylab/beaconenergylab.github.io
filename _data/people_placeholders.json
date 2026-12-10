@@ -1,0 +1,42 @@
+{
+  "researchers": [
+    {
+      "name": "Ph.D. Student",
+      "role": "Future member",
+      "summary": "Research in sustainable energy systems.",
+      "avatar": "graduate"
+    },
+    {
+      "name": "Ph.D. Student",
+      "role": "Future member",
+      "summary": "Research in intelligent energy systems.",
+      "avatar": "graduate"
+    },
+    {
+      "name": "Postdoctoral Researcher",
+      "role": "Future member",
+      "summary": "Advanced research in power and energy systems.",
+      "avatar": "person"
+    },
+    {
+      "name": "Research Assistant",
+      "role": "Future member",
+      "summary": "Research, development and system modeling.",
+      "avatar": "computer"
+    }
+  ],
+  "alumni": [
+    {
+      "name": "Future Alumni",
+      "role": "Former Ph.D. Student",
+      "summary": "Current position: to be added.",
+      "avatar": "graduate"
+    },
+    {
+      "name": "Future Alumni",
+      "role": "Former Research Assistant",
+      "summary": "Current position: to be added.",
+      "avatar": "graduate"
+    }
+  ]
+}
