@@ -1,5 +1,25 @@
 [
   {
+    "id": "esig-summer-2026",
+    "name": "ESIG Summer Workshops: Forecasting, Grid Solutions, and Large Loads",
+    "date": "2026-06-15",
+    "date_label": "June 15–17, 2026",
+    "year": 2026,
+    "city": "Denver, Colorado",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 39.7392,
+    "longitude": -104.9903,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms attended this event.",
+    "source": "https://www.esig.energy/event/2026-summer-workshops/",
+    "approved": true
+  },
+  {
     "id": "pes-td-2026",
     "name": "IEEE PES Transmission & Distribution Conference & Exposition",
     "date": "2026-05-04",
@@ -14,9 +34,118 @@
       "ann-mary-toms"
     ],
     "era": "historical",
-    "affiliation": "Renewable Power Grids Lab, University of Houston",
-    "summary": "Ann Mary Toms participated in the student poster session.",
-    "source": "https://ieeet-d.org/2026-chicago/program-special-events/student-program/",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms presented WAKE-NET in the student poster session.",
+    "source": "https://rpglab.github.io/news/XL-Grp_T-D-2026/",
+    "approved": true,
+    "project_slugs": [
+      "wake-net"
+    ],
+    "publication_slugs": [
+      "wake-net-2026"
+    ]
+  },
+  {
+    "id": "dtech-2026",
+    "name": "DTECH 2026",
+    "date": "2026-02-02",
+    "date_label": "February 2–5, 2026",
+    "year": 2026,
+    "city": "San Diego, California",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 32.7157,
+    "longitude": -117.1611,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms attended this event.",
+    "source": "https://www.distributech.com/industry-news/dtech-announces-sdge-host-utility-itron-presenting-sponsor-2026-event-california",
+    "approved": true
+  },
+  {
+    "id": "pes-gm-2025",
+    "name": "IEEE Power & Energy Society General Meeting",
+    "date": "2025-07-27",
+    "date_label": "July 27–31, 2025",
+    "year": 2025,
+    "city": "Austin, Texas",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 30.2672,
+    "longitude": -97.7431,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms attended this event.",
+    "source": "https://pes-gm.org/2025-austin/",
+    "approved": true,
+    "publication_slugs": [
+      "offshore-wind-prediction-2025"
+    ]
+  },
+  {
+    "id": "otc-2025",
+    "name": "Offshore Technology Conference (OTC)",
+    "date": "2025-05-05",
+    "date_label": "May 5–8, 2025",
+    "year": 2025,
+    "city": "Houston, Texas",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 29.7604,
+    "longitude": -95.3698,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms attended this event.",
+    "source": "https://aimehq.org/how-to-get-involved/events/offshore-technology-conference-2025",
+    "approved": true
+  },
+  {
+    "id": "distributech-2025",
+    "name": "DISTRIBUTECH 2025",
+    "date": "2025-03-24",
+    "date_label": "March 24–27, 2025",
+    "year": 2025,
+    "city": "Dallas, Texas",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 32.7767,
+    "longitude": -96.797,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms attended this event.",
+    "source": "https://www.dallasconventioncenter.com/events/detail/distributech-2025",
+    "approved": true
+  },
+  {
+    "id": "pes-gm-2024",
+    "name": "IEEE Power & Energy Society General Meeting",
+    "date": "2024-07-21",
+    "date_label": "July 21–25, 2024",
+    "year": 2024,
+    "city": "Seattle, Washington",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 47.6062,
+    "longitude": -122.3321,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "summary": "Ann Mary Toms attended this event.",
+    "source": "https://pes-gm.org/seattle-2024/health-safety/",
     "approved": true
   },
   {
@@ -34,7 +163,7 @@
       "ann-mary-toms"
     ],
     "era": "historical",
-    "affiliation": "Renewable Power Grids Lab, University of Houston",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
     "summary": "Ann Mary Toms presented Optimal Sizing of On-Site Renewable Resources for Offshore Microgrids.",
     "publication_slugs": [
       "cors-2023"
