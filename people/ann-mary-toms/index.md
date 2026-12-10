@@ -29,25 +29,40 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
 
 **Welcome to BEACON Lab. Let's explore what's possible!**
 
-<div class="founder-credentials">
-  <section class="credential-section" aria-labelledby="founder-education">
-    <h3 id="founder-education">Education</h3>
+<div class="profile-tabs" data-profile-tabs>
+  <nav class="profile-tab-bar" aria-label="Academic profile sections">
+    <a id="profile-tab-education" class="profile-tab" href="#profile-panel-education">Education</a>
+    <a id="profile-tab-experience" class="profile-tab" href="#profile-panel-experience">Professional Experience</a>
+    <a id="profile-tab-teaching" class="profile-tab" href="#profile-panel-teaching">Teaching</a>
+    <a id="profile-tab-research" class="profile-tab" href="#profile-panel-research">Research</a>
+    <a id="profile-tab-awards" class="profile-tab" href="#profile-panel-awards">Awards &amp; Leadership</a>
+  </nav>
+  <div class="profile-tab-content founder-credentials">
+    <section id="profile-panel-education" class="credential-section profile-tab-panel" aria-labelledby="profile-tab-education">
+<h3 id="founder-education">Education</h3>
     <ol class="credential-list credential-education">
 <li><span class="credential-date">2026</span><div class="credential-entry"><h4>Ph.D. in Electrical Engineering</h4><p class="credential-org">University of Houston</p><p class="credential-detail">Dissertation successfully defended; degree conferral pending</p></div></li>
 <li><span class="credential-date">2022</span><div class="credential-entry"><h4>M.S. in Electrical Engineering</h4><p class="credential-org">Rochester Institute of Technology</p><p class="credential-detail">Specialization in Smart Energy</p></div></li>
 <li><span class="credential-date">2017</span><div class="credential-entry"><h4>B.Tech. in Electrical &amp; Electronics Engineering</h4><p class="credential-org">University of Kerala</p></div></li>
     </ol>
-  </section>
-  <section class="credential-section" aria-labelledby="founder-experience">
-    <h3 id="founder-experience">Professional Experience</h3>
+    </section>
+    <section id="profile-panel-experience" class="credential-section profile-tab-panel" aria-labelledby="profile-tab-experience">
+<h3 id="founder-experience">Professional Experience</h3>
     <ol class="credential-list credential-experience">
 <li><span class="credential-date">2023–Present</span><div class="credential-entry"><h4>Graduate Research Assistant</h4><p class="credential-org">Renewable Power Grids Lab, University of Houston</p></div></li>
 <li><span class="credential-date">2024–2025</span><div class="credential-entry"><h4>Teaching Assistant</h4><p class="credential-org">University of Houston</p></div></li>
 <li><span class="credential-date">2017–2020</span><div class="credential-entry"><h4>Electrical Engineer</h4><p class="credential-org">CKR Consulting Engineers, Dubai, UAE</p></div></li>
     </ol>
-  </section>
-  <section class="credential-section" aria-labelledby="founder-interests">
-    <h3 id="founder-interests">Research Interests</h3>
+    </section>
+    <section id="profile-panel-teaching" class="credential-section profile-tab-panel" aria-labelledby="profile-tab-teaching">
+<h3>Teaching Experience</h3>
+<ol class="credential-list credential-experience"><li><span class="credential-date">2024–2025</span><div class="credential-entry"><h4>Teaching Assistant</h4><p class="credential-org">University of Houston</p></div></li></ol>
+<hr class="profile-tab-divider">
+<h3>Courses</h3>
+<p class="credential-detail">Course details to be added.</p>
+    </section>
+    <section id="profile-panel-research" class="credential-section profile-tab-panel" aria-labelledby="profile-tab-research">
+<h3 id="founder-interests">Research Interests</h3>
     <ul class="area-project-links" aria-label="Research interests">
 <li><a href="{{ '/research/#power' | relative_url }}">Microgrids</a></li>
 <li><a href="{{ '/research/#power' | relative_url }}">Power Systems</a></li>
@@ -58,17 +73,20 @@ Through BEACON, I hope to contribute to a more intelligent, resilient, and susta
 <li><a href="{{ '/research/#water' | relative_url }}">Water–Energy Nexus</a></li>
 <li><a href="{{ '/research/#digital' | relative_url }}">Sustainable Data Centers</a></li>
     </ul>
-  </section>
-  <section class="credential-section" aria-labelledby="founder-leadership">
-    <h3 id="founder-leadership">Professional Leadership</h3>
+<hr class="profile-tab-divider">
+<h3>Research Projects</h3>
+<div class="profile-research-list">
+{% assign founder_projects = "cors,remo,wake-net,watter-nex,hyperscale-watter-nex,trace" | split: "," %}
+{% for slug in founder_projects %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<article class="profile-research-item"><h4><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h4><p class="credential-detail">{{ project.summary | escape }}</p></article>{% endif %}{% endfor %}
+</div>
+    </section>
+    <section id="profile-panel-awards" class="credential-section profile-tab-panel" aria-labelledby="profile-tab-awards">
+<h3 id="founder-leadership">Professional Leadership</h3>
     <h4>Founder and President</h4>
     <p class="credential-org">IEEE PES/PELS/IAS Student Chapter, University of Houston</p>
-  </section>
-  <section class="credential-section" aria-labelledby="founder-publications">
-    <h3 id="founder-publications">Selected Publications</h3>
-{% assign selected_papers = site.publications | sort: "year" | reverse %}
-<ul class="founder-publications-list">{% for paper in selected_papers limit:3 %}<li><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a> <span>({{ paper.year }})</span></li>{% endfor %}</ul>
-    <p><a href="{{ '/publications/' | relative_url }}">Explore the full publication library →</a> &nbsp; <a href="https://scholar.google.com/citations?hl=en&amp;user=8PuO37EAAAAJ">Google Scholar →</a></p>
-  </section>
+<hr class="profile-tab-divider">
+<h3>Awards &amp; Honors</h3>
+<p class="credential-detail">Individual awards and recognitions to be added following content approval.</p>
+    </section>
+  </div>
 </div>
-

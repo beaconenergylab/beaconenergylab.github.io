@@ -26,3 +26,25 @@ if(form){
   form.addEventListener("reset",()=>setTimeout(filter,0));filter();
 }
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-bibtex]");if(!b)return;const scope=b.closest(".publication-record");const code=scope?.querySelector("[data-bibtex]");const status=scope?.querySelector(".copy-status");if(!code)return;try{await navigator.clipboard.writeText(code.textContent);if(status)status.textContent="Copied";}catch{const d=scope.querySelector(".publication-bibtex");if(d)d.open=true;if(status)status.textContent="Select and copy the citation below.";}});
+/* Progressive enhancement: without JavaScript, all sections remain accessible. */
+document.querySelectorAll("[data-profile-tabs]").forEach(root=>{
+  const bar=root.querySelector(".profile-tab-bar");
+  const tabs=[...bar.querySelectorAll(".profile-tab")];
+  const panels=tabs.map(tab=>document.getElementById(tab.hash.slice(1)));
+  if(!tabs.length||panels.some(p=>!p||!root.contains(p)))return;
+  bar.setAttribute("role","tablist");
+  tabs.forEach((tab,i)=>{tab.setAttribute("role","tab");tab.setAttribute("aria-controls",panels[i].id);panels[i].setAttribute("role","tabpanel");panels[i].tabIndex=0;});
+  const activate=(i,focus=false,update=false)=>{
+    tabs.forEach((tab,j)=>{const active=i===j;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;panels[j].hidden=!active;});
+    if(focus)tabs[i].focus();
+    if(update)history.replaceState(null,"",tabs[i].hash);
+  };
+  const matchHash=()=>panels.findIndex(p=>"#"+p.id===location.hash||[...p.querySelectorAll("[id]")].some(el=>"#"+el.id===location.hash));
+  root.setAttribute("data-tabs-ready","");
+  activate(Math.max(0,matchHash()));
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener("click",e=>{e.preventDefault();activate(i,true,true);});
+    tab.addEventListener("keydown",e=>{let j=i;if(e.key==="ArrowRight")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft")j=(i+tabs.length-1)%tabs.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=tabs.length-1;else if(e.key!==" ")return;e.preventDefault();activate(j,true,true);});
+  });
+  window.addEventListener("hashchange",()=>{const i=matchHash();if(i>=0)activate(i);});
+});

@@ -1,0 +1,7 @@
+{% comment %}Only explicitly approved BEACON-associated publications are included; author membership alone is not evidence of affiliation. Use on non-founder member profiles only.{% endcomment %}
+{% assign member_papers = site.publications | where_exp: "paper", "paper.beacon_member_ids contains include.member_id" | sort: "year" | reverse %}
+{% assign member_years = member_papers | group_by: "year" %}
+{% for group in member_years %}
+<div class="publication-year-heading"><h3>{{ group.name }}</h3><span class="publication-year-rule"></span></div>
+{% for paper in group.items %}<article class="publication-record"><h4><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h4><p class="publication-authors">{% include publication-authors.html authors=paper.authors %}</p><p class="publication-venue">{{ paper.venue | escape }}</p></article>{% endfor %}
+{% else %}<p class="credential-detail">No BEACON-associated publications listed yet.</p>{% endfor %}
