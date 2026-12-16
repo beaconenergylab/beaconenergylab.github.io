@@ -66,6 +66,10 @@
         "url": "/resources/?type=tool"
       },
       {
+        "title": "BEACON Grid Challenge",
+        "url": "/resources/grid-challenge/"
+      },
+      {
         "title": "Technical Resources",
         "url": "/resources/?type=technical"
       }
