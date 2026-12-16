@@ -16,7 +16,8 @@
     "difficulty": "Intermediate",
     "description": "Keep an isolated northern community warm and powered through a harsh winter.",
     "research": "Microgrid resilience",
-    "available": false
+    "available": true,
+    "path": "/resources/grid-challenge/mission-02/"
   },
   {
     "id": 3,

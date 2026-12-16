@@ -83,6 +83,7 @@ function islandSVG(plan,hour){
 function gridBest(scenario){
  try{const v=Number(localStorage.getItem("beacon-grid-best-"+scenario));return Number.isFinite(v)&&v>0&&v<=1000000?v:0;}catch(e){return 0;}
 }
+function gridWinterBest(scenario){try{const v=Number(localStorage.getItem("beacon-grid-best-2-"+scenario));return Number.isFinite(v)&&v>0&&v<=(scenario==="extreme"?1700000:1450000)?v:0;}catch(e){return 0;}}
 function gridMode(){
  const requested=new URLSearchParams(location.search).get("mode");
  if(requested==="campaign"||requested==="free")return requested;
@@ -92,6 +93,7 @@ function saveGridMode(mode){try{localStorage.setItem("beacon-grid-mode",mode);}c
 function gridWithMode(href,mode){const u=new URL(href,location.href);u.searchParams.set("mode",mode);return u.href;}
 function gridMissionComplete(id){
  if(id===1)return !!(gridBest("normal")||gridBest("storm"));
+ if(id===2&&(gridWinterBest("winter")||gridWinterBest("extreme")))return true;
  try{return localStorage.getItem("beacon-grid-completed-"+id)==="true";}catch(e){return false;}
 }
 (() => {
@@ -113,6 +115,7 @@ function gridMissionComplete(id){
  status.textContent=locked?"Locked":done?"Completed":"Available";c.dataset.state=locked?"locked":done?"complete":"available";
  if(link){if(!link.dataset.href)link.dataset.href=link.getAttribute("href");if(locked){link.removeAttribute("href");link.setAttribute("aria-disabled","true");link.textContent="Complete previous missions";}else{link.href=gridWithMode(link.dataset.href,mode);link.removeAttribute("aria-disabled");link.textContent=done?"Replay mission →":"Play mission →";}}
  if(detail&&id===1)detail.textContent=(gridBest("normal")?"✓":"○")+" Fair weather   ·   "+(gridBest("storm")?"✓":"○")+" Storm";
+ if(detail&&id===2)detail.textContent=(gridWinterBest("winter")?"✓":"○")+" Winter storm   ·   "+(gridWinterBest("extreme")?"✓":"○")+" Deep freeze";
  }
  }
  hub.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;saveGridMode(mode);render();}));
@@ -151,7 +154,7 @@ function render(){
  q("#bg-result").dataset.state=win?"good":critical?"warn":"danger";q("#bg-result-title").textContent=win?"Mission accomplished!":ok?"The lights are on, but the budget isn't.":critical?"Critical services are safe. Keep improving!":"The island needs your help!";
  const finished=win||gridMissionComplete(1),both=!!((gridBest("normal")||(!plan.storm&&win))&&(gridBest("storm")||(plan.storm&&win)));
  q("#bg-journey-status").textContent=both?"Both island scenarios completed!":finished?"Mission 1 completed!":"Your next adventure";
- q("#bg-next-copy").textContent=(finished&&!both?"Try the other weather scenario, or return to missions. ":"")+"Mission 02: Winter Is Coming is in development.";
+ const nextLink=q("#bg-next-link");const nextAvailable=finished||mode==="free";q("#bg-next-copy").textContent=nextAvailable?((finished&&!both?"Try the other weather scenario, or continue. ":"")+"Mission 02: Winter Is Coming is ready to play."):"Complete this mission to unlock Mission 02: Winter Is Coming. Free Play also lets you explore any released mission.";if(nextLink){if(!nextLink.dataset.hubHref)nextLink.dataset.hubHref=nextLink.href;nextLink.href=nextAvailable?gridWithMode(nextLink.dataset.nextMission,mode):nextLink.dataset.hubHref;nextLink.textContent=nextAvailable?"Play Mission 2 →":"Back to missions →";}
  q("#bg-result-copy").textContent=win?"All 48 hours served within budget. Can you do it for less?":ok?"Reduce equipment cost without losing reliability.":critical?"Try increasing generation or storage to supply all loads.":"Protect the hospital, water plant and emergency communications before everything else.";
  q("#bg-loads").innerHTML=names.map((name,i)=>{const pct=100*h.served[i]/h.loads[i];return '<div class="bg-loadrow"><span>'+name+(i<3?' <small>CRITICAL</small>':'')+'</span><span>'+num(h.served[i])+' / '+h.loads[i]+' kW</span><div class="bg-meter"><i style="width:'+pct+'%;background:'+(pct>99.999?'#5fc4b8':pct>0?'#f2a93b':'#c0103a')+'"></i></div></div>';}).join("");
  const max=Math.max(1,...result.hours.map(x=>Math.max(x.total,x.gen))),X=i=>40+i*12.1,Y=v=>134-v/max*110;

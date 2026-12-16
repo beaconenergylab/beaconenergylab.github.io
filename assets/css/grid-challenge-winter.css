@@ -1,0 +1,152 @@
+.winter-mission{color-scheme:dark;--navy:#0e2238;--panel:#173147;--line:#385269;--teal:#5fc4b8;--amber:#f2b963;--ink:#eff6f8;--muted:#a9becb;--danger:#ff9aab}
+.winter-mission *{box-sizing:border-box}
+.winter-mission{margin:0;background:#edf2f4;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.5}
+.winter-mission button,.winter-mission input,.winter-mission select{font:inherit}
+.winter-mission button,.winter-mission select{cursor:pointer}
+.winter-mission button:focus-visible,.winter-mission input:focus-visible,.winter-mission select:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.winter-mission button:disabled{opacity:.32;cursor:default}
+.winter-mission header{background:#10263b;border-bottom:1px solid #476478}
+.winter-mission .mast{max-width:1440px;margin:auto;padding:19px 30px;display:flex;justify-content:space-between;align-items:center}
+.winter-mission .brand{display:flex;align-items:center;gap:11px;font-size:14px;letter-spacing:2px;font-weight:750}
+.winter-mission .brandmark{height:32px;width:32px;border:1px solid #5fc4b8;border-radius:50%;display:grid;place-content:center;color:#5fc4b8;font-size:23px}
+.winter-mission .mast span:last-child{color:#adc2cc;font-size:12px}
+.winter-mission .container{max-width:1440px;margin:auto;padding:26px 28px 36px}
+.winter-mission .intro{display:flex;justify-content:space-between;align-items:end;color:#10263b;gap:18px;margin-bottom:20px}
+.winter-mission .kicker{color:#14796f;font-size:12px;font-weight:750;letter-spacing:1.9px;text-transform:uppercase;margin:0 0 7px}
+.winter-mission .intro h1{font-size:clamp(34px,4.4vw,56px);letter-spacing:-1.8px;line-height:1.04;margin:0 0 10px}
+.winter-mission .intro p:not(.kicker){margin:0;color:#48606d;font-size:15px;max-width:790px}
+.winter-mission .intro aside{font-size:12px;color:#345364;border:1px solid #c3d4da;padding:8px 13px;border-radius:6px;white-space:nowrap}
+.winter-mission .game{background:var(--navy);border:1px solid #3b556c;border-radius:14px;overflow:hidden;box-shadow:0 12px 36px #0e22381a}
+.winter-mission .mission-head{padding:20px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.winter-mission .mission-head .kicker,.winter-mission .section-kicker{color:var(--teal)}
+.winter-mission h2,.winter-mission h3,.winter-mission p{margin:0}
+.winter-mission .mission-head h2{font-size:25px;letter-spacing:-.5px}
+.winter-mission .mission-head p:not(.kicker){color:var(--muted);font-size:14px;margin-top:5px}
+.winter-mission .button{background:#203e52;color:var(--ink);border:1px solid #567084;border-radius:7px;padding:9px 14px;font-size:13px;font-weight:650}
+.winter-mission .button:hover{background:#2e5067}
+.winter-mission .primary{background:var(--teal);border-color:var(--teal);color:#0e2238}
+.winter-mission .primary:hover{background:#8bdcd2}
+.winter-mission .scenario{padding:0 24px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.winter-mission .scenario .button[aria-pressed=true]{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+.winter-mission .scenario-note{font-size:12px;color:var(--muted);margin-left:6px}
+.winter-mission .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 24px 18px;border:1px solid var(--line);border-radius:8px;overflow:hidden;gap:1px;background:var(--line)}
+.winter-mission .metric{background:var(--panel);padding:12px 15px;min-width:0}
+.winter-mission .metric small{display:block;color:var(--muted);font-size:12px}
+.winter-mission .metric strong{font-size:clamp(18px,2.4vw,30px);line-height:1.2;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.6px;margin:3px 0}
+.winter-mission .good{color:var(--teal)!important}
+.winter-mission .warn{color:var(--amber)!important}
+.winter-mission .bad{color:var(--danger)!important}
+.winter-mission .world{position:relative;background:#355970;overflow:hidden}
+.winter-mission .world canvas{display:block;width:100%;height:auto;cursor:default}
+.winter-mission .world-top{position:absolute;top:15px;left:17px;right:17px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;align-items:flex-start}
+.winter-mission .float{background:#10283de8;border:1px solid #a6c3cf5c;border-radius:7px;padding:10px 13px;backdrop-filter:blur(7px)}
+.winter-mission .clock strong{font-size:17px;letter-spacing:.2px;display:block}
+.winter-mission .clock small{color:#c0d6e0;font-size:12px}
+.winter-mission .weather{display:flex;align-items:center;gap:12px;margin-top:8px;border-top:1px solid #a9c4d03b;padding-top:6px}
+.winter-mission .weather b{font-size:25px;color:#e8f7ff;line-height:1.2}
+.winter-mission .weather span{font-size:11px;color:#c3d4de}
+.winter-mission .overlays{display:grid;gap:6px;pointer-events:auto;font-size:12px}
+.winter-mission .overlays label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.winter-mission .overlays input{accent-color:#64c6b9;margin:0}
+.winter-mission .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.winter-mission .dot.hot{background:var(--amber)}
+.winter-mission .world-legend{position:absolute;bottom:13px;left:17px;right:17px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
+.winter-mission .world-legend .float{padding:7px 10px;font-size:11px;color:#cbdde5}
+.winter-mission .legend-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.winter-mission .legend-row i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.winter-mission .timeline{display:flex;align-items:center;gap:17px;background:var(--panel);padding:13px 24px 15px}
+.winter-mission .timeline-main{flex:1;min-width:0}
+.winter-mission .timeline-main input{width:100%;accent-color:var(--teal);margin:0;cursor:pointer}
+.winter-mission .ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:2px 0}
+.winter-mission .timeline label{font-size:11px;color:#c4d4dc}
+.winter-mission .hour{font-size:12px;min-width:70px;text-align:right;color:var(--muted)}
+.winter-mission .notice{padding:12px 24px;background:#1d3d50;border-left:4px solid var(--teal);font-size:13px;color:#e1ecef}
+.winter-mission .notice[data-state=warn]{border-left-color:var(--amber)}
+.winter-mission .notice[data-state=bad]{border-left-color:var(--danger)}
+.winter-mission .body{padding:24px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.winter-mission .panel{min-width:0}
+.winter-mission .section-kicker{font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.winter-mission .panel h2,.winter-mission .performance h2,.winter-mission .report h2{font-size:22px;letter-spacing:-.4px}
+.winter-mission .sub{color:var(--muted);font-size:13px;margin-top:5px}
+.winter-mission .resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.winter-mission .resource{background:#163147;border:1px solid #3c576c;border-radius:8px;padding:11px;min-width:0}
+.winter-mission .resource .resource-title{font-size:12.7px;font-weight:700;display:flex;align-items:center;gap:6px;min-height:26px}
+.winter-mission .glyph{color:var(--teal);font-size:19px;width:24px;flex-shrink:0}
+.winter-mission .resource.thermal .glyph{color:var(--amber)}
+.winter-mission .spec{font-size:11px;color:var(--muted);margin:4px 0;min-height:33px}
+.winter-mission .resource-cost{font-size:12px;color:#dce5eb;font-weight:650}
+.winter-mission .stepper{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;gap:7px;margin-top:9px}
+.winter-mission .stepper button{border:1px solid #4f6b7e;color:var(--ink);background:#203f54;border-radius:5px;font-weight:500;font-size:20px;line-height:1;padding:5px}
+.winter-mission .stepper button:not(:disabled):hover{background:#376377}
+.winter-mission .stepper strong{text-align:center;font-size:17px}
+.winter-mission .strategy{border:1px solid var(--line);border-radius:8px;background:#142c40;padding:13px}
+.winter-mission .strategy h3{font-size:14px}
+.winter-mission .strategy p{font-size:11px;color:var(--muted);margin-top:4px}
+.winter-mission .strategy-row{display:flex;gap:8px;margin:9px 0}
+.winter-mission .strategy-row button{flex:1;padding:8px;font-size:12px}
+.winter-mission .strategy-row button[aria-pressed=true]{background:#234f56;border-color:#65b1a7;color:#c6f6ee}
+.winter-mission .toggle{font-size:12px;display:flex;gap:9px;align-items:center;cursor:pointer}
+.winter-mission .toggle input{accent-color:var(--amber)}
+.winter-mission .control-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:15px 0}
+.winter-mission .control-summary div{background:var(--panel);padding:8px}
+.winter-mission .control-summary small{font-size:10px;color:var(--muted);display:block}
+.winter-mission .control-summary strong{font-size:16px;display:block;font-variant-numeric:tabular-nums}
+.winter-mission .building-list{display:grid;gap:8px}
+.winter-mission .building{background:#142c40;border:1px solid #344e63;border-radius:7px;padding:9px 11px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+.winter-mission .building b{font-size:13px}
+.winter-mission .building .label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.winter-mission .building .critical{font-size:9px;letter-spacing:.7px;color:var(--amber);font-weight:750}
+.winter-mission .building .temp{font-variant-numeric:tabular-nums;font-size:14px;font-weight:700;text-align:right}
+.winter-mission .building small{color:var(--muted);font-size:10px}
+.winter-mission .bar{height:5px;border-radius:5px;background:#355166;overflow:hidden;grid-column:1/-1}
+.winter-mission .bar i{display:block;height:100%;background:var(--teal)}
+.winter-mission .performance{padding:5px 24px 24px}
+.winter-mission .chart-wrap{border:1px solid var(--line);border-radius:8px;background:#142c40;padding:14px;margin-top:12px}
+.winter-mission .chartlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:3px}
+.winter-mission .chartlegend span{display:flex;align-items:center;gap:6px}
+.winter-mission .chartlegend i{height:3px;width:14px;background:var(--teal)}
+.winter-mission #chart{width:100%;height:auto;display:block}
+.winter-mission .report{background:#19394b;border-top:1px solid #476b78;padding:20px 24px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+.winter-mission .report p:not(.section-kicker){font-size:13px;color:#c8d9df;margin:5px 0}
+.winter-mission .report[data-state=good]{border-left:5px solid var(--teal)}
+.winter-mission .report[data-state=bad]{border-left:5px solid var(--danger)}
+.winter-mission .report-actions{display:flex;flex-flow:column;gap:7px;min-width:185px}
+.winter-mission .assumptions{color:#324d5b;font-size:13px;margin-top:18px;border:1px solid #c9d8dd;background:#f7fafb;border-radius:8px;padding:12px 17px}
+.winter-mission .assumptions summary{font-weight:700;cursor:pointer}
+.winter-mission .assumptions p{margin:8px 0}
+@media(max-width:900px){.winter-mission .body{grid-template-columns:1fr}
+.winter-mission .resources{grid-template-columns:repeat(3,minmax(0,1fr))}
+.winter-mission .container{padding:18px 12px}
+.winter-mission .intro aside{display:none}
+.winter-mission .world-top{left:8px;right:8px;top:8px}
+.winter-mission .world-legend{left:8px;right:8px;bottom:6px}
+.winter-mission .float{padding:6px 8px}
+.winter-mission .clock strong{font-size:14px}
+.winter-mission .weather b{font-size:20px}
+.winter-mission .world-legend .float{font-size:9px}
+.winter-mission .overlays{gap:3px;font-size:10px}
+.winter-mission .mission-head,.winter-mission .body,.winter-mission .performance,.winter-mission .report{padding-left:14px;padding-right:14px}
+.winter-mission .metrics{margin:0 14px 12px}
+.winter-mission .scenario{padding:0 14px 12px}
+.winter-mission .timeline{padding:11px 14px;gap:9px}
+}
+@media(max-width:520px){.winter-mission .mast{padding:12px}
+.winter-mission .mast span:last-child{font-size:10px}
+.winter-mission .intro h1{font-size:36px}
+.winter-mission .mission-head{align-items:start}
+.winter-mission .mission-head h2{font-size:21px}
+.winter-mission .metrics{grid-template-columns:repeat(2,1fr)}
+.winter-mission .resource{padding:8px}
+.winter-mission .resources{grid-template-columns:repeat(2,1fr)}
+.winter-mission .world-top,.winter-mission .world-legend{position:static;display:flex;background:#173147;padding:5px;align-items:center}
+.winter-mission .world-legend{flex-wrap:wrap;justify-content:center}
+.winter-mission .world canvas{min-height:235px;object-fit:contain}
+.winter-mission .clock strong{font-size:13px}
+.winter-mission .weather{margin-top:3px;padding-top:3px}
+.winter-mission .report{display:block}
+.winter-mission .report-actions{flex-flow:row;flex-wrap:wrap;margin-top:12px}
+.winter-mission .hour{display:none}
+}
+
+
+.winter-mission .intro h1{max-width:none}.winter-mission .intro .back-link{display:inline-block;margin:0 0 15px;color:#14796f;font-size:13px;font-weight:700;text-decoration:none}.winter-mission .intro .back-link:hover{text-decoration:underline}.winter-mission .mission-mode{color:#a9becb;padding:10px 24px;background:#173147;border-bottom:1px solid #385269;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.winter-mission .mission-mode a{color:#5fc4b8}.winter-mission .report-actions .button{text-align:center;justify-content:center}.winter-mission .report-actions a{color:#eef6f7;text-decoration:none}.winter-mission .button{line-height:1.4}.winter-mission .resource .glyph{display:inline-block}.winter-mission .report-actions{flex-shrink:0}.winter-mission .report-actions a{white-space:normal}.winter-mission .assumptions{color-scheme:light}.winter-mission .intro{color-scheme:light}.winter-mission #chart{max-width:100%}.winter-mission .game button{touch-action:manipulation}.winter-mission .game .button:focus-visible,.winter-mission .game input:focus-visible,.winter-mission .game a:focus-visible{outline:2px solid #f2b963;outline-offset:3px}.winter-mission .mode-note{font-size:12px;color:#345364;margin:0 0 10px}.winter-mission .sub{line-height:1.5}.winter-mission .control-summary strong{font-size:clamp(10px,1.5vw,16px);overflow-wrap:anywhere}.winter-mission .next-copy{margin-top:8px!important;color:#b7d0db!important}.winter-mission .report .best{color:#9ddfce!important}.winter-mission .report .practice{color:#f2b963!important}@media(max-width:520px){.winter-mission .mission-mode{padding:9px 14px}.winter-mission .report-actions{width:100%;min-width:0}.winter-mission .report-actions .button{flex:1}.winter-mission .game .control-summary strong{font-size:11px}}

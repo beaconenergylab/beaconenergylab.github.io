@@ -44,6 +44,7 @@
 {% endif %}
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% if page.grid_challenge %}<link rel="stylesheet" href="{{ '/assets/css/grid-challenge.css' | relative_url }}?v={{ site.time | date: '%s' }}"><script src="{{ '/assets/js/grid-challenge.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+{% if page.grid_challenge_winter %}<link rel="stylesheet" href="{{ '/assets/css/grid-challenge-winter.css' | relative_url }}?v={{ site.time | date: '%s' }}"><script src="{{ '/assets/js/grid-challenge-winter.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
