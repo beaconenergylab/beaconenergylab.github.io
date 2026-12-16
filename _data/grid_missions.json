@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "title": "Keep the Lights On!",
+    "world": "The Forgotten Island",
+    "difficulty": "Beginner",
+    "description": "Power a remote island, protect its critical infrastructure and balance the budget.",
+    "research": "CORS · REMO",
+    "available": true,
+    "path": "/resources/grid-challenge/mission-01/"
+  },
+  {
+    "id": 2,
+    "title": "Winter Is Coming",
+    "world": "The Arctic Frontier",
+    "difficulty": "Intermediate",
+    "description": "Keep an isolated northern community warm and powered through a harsh winter.",
+    "research": "Microgrid resilience",
+    "available": false
+  },
+  {
+    "id": 3,
+    "title": "Beyond the Shore",
+    "world": "The Open Ocean",
+    "difficulty": "Intermediate",
+    "description": "Harness waves, tides, wind and sunlight to power an offshore platform.",
+    "research": "CORS · REMO",
+    "available": false
+  },
+  {
+    "id": 4,
+    "title": "Don't Break the Wind",
+    "world": "The Wind Frontier",
+    "difficulty": "Advanced",
+    "description": "Lay out a wind farm while reducing wake losses and collection cable costs.",
+    "research": "WAKE-NET",
+    "available": false
+  },
+  {
+    "id": 5,
+    "title": "Every Drop Counts",
+    "world": "The Water-Energy Nexus",
+    "difficulty": "Advanced",
+    "description": "Keep a community supplied with both clean water and reliable electricity.",
+    "research": "WATTER-NEX",
+    "available": false
+  },
+  {
+    "id": 6,
+    "title": "The AI Energy Crisis",
+    "world": "The Compute Frontier",
+    "difficulty": "Expert",
+    "description": "Power an AI data center while balancing cooling, water and computing demand.",
+    "research": "Hyperscale WATTER-NEX · ORCA",
+    "available": false
+  }
+]

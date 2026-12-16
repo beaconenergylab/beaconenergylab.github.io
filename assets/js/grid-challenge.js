@@ -78,9 +78,53 @@ function islandSVG(plan,hour){
  return scene;
 }
 
+
+/* Mission hub and persistent browser progress. */
+function gridBest(scenario){
+ try{const v=Number(localStorage.getItem("beacon-grid-best-"+scenario));return Number.isFinite(v)&&v>0&&v<=1000000?v:0;}catch(e){return 0;}
+}
+function gridMode(){
+ const requested=new URLSearchParams(location.search).get("mode");
+ if(requested==="campaign"||requested==="free")return requested;
+ try{return localStorage.getItem("beacon-grid-mode")==="free"?"free":"campaign";}catch(e){return "campaign";}
+}
+function saveGridMode(mode){try{localStorage.setItem("beacon-grid-mode",mode);}catch(e){}}
+function gridWithMode(href,mode){const u=new URL(href,location.href);u.searchParams.set("mode",mode);return u.href;}
+function gridMissionComplete(id){
+ if(id===1)return !!(gridBest("normal")||gridBest("storm"));
+ try{return localStorage.getItem("beacon-grid-completed-"+id)==="true";}catch(e){return false;}
+}
+(() => {
+ const hub=document.querySelector("[data-mission-hub]");if(!hub)return;
+ let mode=gridMode();saveGridMode(mode);
+ const cards=[...hub.querySelectorAll("[data-mission]")];
+ function render(){
+ const completed=cards.filter(c=>c.dataset.available==="true"&&gridMissionComplete(Number(c.dataset.mission))).length;
+ const available=cards.filter(c=>c.dataset.available==="true").length;
+ hub.querySelector("#bg-completed").textContent=completed+" / "+cards.length;
+ hub.querySelector("#bg-progress").max=cards.length;hub.querySelector("#bg-progress").value=completed;
+ hub.querySelector("#bg-available").textContent=available+" of "+cards.length+" missions available";
+ hub.querySelector("#bg-mode-copy").textContent=mode==="free"?"Explore any released mission in any order. Unreleased missions are still coming soon.":"Complete available missions in order. Future missions unlock after the previous missions are completed and the new mission is released.";
+ hub.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+ for(let i=0;i<cards.length;i++){
+ const c=cards[i],id=Number(c.dataset.mission);if(c.dataset.available!=="true")continue;
+ const done=gridMissionComplete(id),locked=mode==="campaign"&&!cards.slice(0,i).every(p=>gridMissionComplete(Number(p.dataset.mission)));
+ const status=c.querySelector("[data-status]"),link=c.querySelector("[data-mission-link]"),detail=c.querySelector("[data-mission-detail]");
+ status.textContent=locked?"Locked":done?"Completed":"Available";c.dataset.state=locked?"locked":done?"complete":"available";
+ if(link){if(!link.dataset.href)link.dataset.href=link.getAttribute("href");if(locked){link.removeAttribute("href");link.setAttribute("aria-disabled","true");link.textContent="Complete previous missions";}else{link.href=gridWithMode(link.dataset.href,mode);link.removeAttribute("aria-disabled");link.textContent=done?"Replay mission →":"Play mission →";}}
+ if(detail&&id===1)detail.textContent=(gridBest("normal")?"✓":"○")+" Fair weather   ·   "+(gridBest("storm")?"✓":"○")+" Storm";
+ }
+ }
+ hub.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;saveGridMode(mode);render();}));
+ window.addEventListener("pageshow",render);window.addEventListener("storage",render);render();
+})();
+
 (() => {
 const root=document.querySelector("[data-grid-game]");if(!root)return;
 const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)],cash=v=>"$"+Math.round(v).toLocaleString("en-US"),num=v=>Math.round(v).toLocaleString("en-US");
+const mode=gridMode();saveGridMode(mode);
+q("#bg-mission-mode").textContent=(mode==="free"?"Free play":"Campaign")+" · Mission 1 of 6";
+all("[data-back-missions]").forEach(a=>a.href=gridWithMode(a.href,mode));
 const initial={p:3,w:3,b:4,network:true,storm:false};let plan={...initial},hour=0,result,play=null,showBenchmark=false;
 const limits={p:8,w:8,b:12},names=["Hospital","Drinking water","Emergency communications","Homes","School","Shops","EV charging"];
 const unitCost={p:45000,w:90000,b:30000},unitSize={p:"50 kW",w:"50 kW",b:"100 kWh"};
@@ -105,6 +149,9 @@ function render(){
  for(const k of ["p","w","b"]){q("#bg-count-"+k).textContent=plan[k];q("#bg-cap-"+k).textContent=k==="p"?result.cap.pv+" kW":k==="w"?result.cap.wind+" kW":result.cap.battery+" kWh / "+result.cap.power+" kW";q("#bg-sub-"+k).disabled=plan[k]===0;q("#bg-add-"+k).disabled=plan[k]===limits[k];q("#bg-unit-"+k).textContent=unitSize[k]+" per unit · "+cash(unitCost[k]);}
  q("#bg-alert").dataset.state=h.criticalMissing>.001?"danger":h.missing>.001?"warn":"good";q("#bg-alert").textContent=h.criticalMissing>.001?"Critical facilities need more power!":h.missing>.001?"Critical services protected; some other demand is unserved.":"All community demand is served at this hour.";
  q("#bg-result").dataset.state=win?"good":critical?"warn":"danger";q("#bg-result-title").textContent=win?"Mission accomplished!":ok?"The lights are on, but the budget isn't.":critical?"Critical services are safe. Keep improving!":"The island needs your help!";
+ const finished=win||gridMissionComplete(1),both=!!((gridBest("normal")||(!plan.storm&&win))&&(gridBest("storm")||(plan.storm&&win)));
+ q("#bg-journey-status").textContent=both?"Both island scenarios completed!":finished?"Mission 1 completed!":"Your next adventure";
+ q("#bg-next-copy").textContent=(finished&&!both?"Try the other weather scenario, or return to missions. ":"")+"Mission 02: Winter Is Coming is in development.";
  q("#bg-result-copy").textContent=win?"All 48 hours served within budget. Can you do it for less?":ok?"Reduce equipment cost without losing reliability.":critical?"Try increasing generation or storage to supply all loads.":"Protect the hospital, water plant and emergency communications before everything else.";
  q("#bg-loads").innerHTML=names.map((name,i)=>{const pct=100*h.served[i]/h.loads[i];return '<div class="bg-loadrow"><span>'+name+(i<3?' <small>CRITICAL</small>':'')+'</span><span>'+num(h.served[i])+' / '+h.loads[i]+' kW</span><div class="bg-meter"><i style="width:'+pct+'%;background:'+(pct>99.999?'#5fc4b8':pct>0?'#f2a93b':'#c0103a')+'"></i></div></div>';}).join("");
  const max=Math.max(1,...result.hours.map(x=>Math.max(x.total,x.gen))),X=i=>40+i*12.1,Y=v=>134-v/max*110;
