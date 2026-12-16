@@ -46,11 +46,11 @@ summary: A guiding light for clean energy networks.
       <h3>Developing researchers, not just research.</h3>
       <p>We aspire to create a research environment in which people are encouraged to think independently, explore their interests and develop the confidence to take ownership of their ideas. Our commitment is to build a culture grounded in respect, academic integrity and shared learning.</p>
       <ul class="about-commitment-list">
-        <li><strong>Intellectual independence</strong><span>Encourage researchers to ask their own questions, challenge assumptions and take ownership of their work.</span></li>
-        <li><strong>Constructive mentorship</strong><span>Offer thoughtful guidance, open dialogue and feedback that supports continuous growth.</span></li>
-        <li><strong>Academic integrity</strong><span>Uphold ethical research practices, transparent methods and honest reporting of results.</span></li>
-        <li><strong>Professional development</strong><span>Support the development of research, communication, teaching and leadership skills.</span></li>
-        <li><strong>Recognition of contributions</strong><span>Respect individual ideas, acknowledge contributions fairly and celebrate shared achievements.</span></li>
+        <li><strong>Intellectual Independence</strong><span>Encourage researchers to ask their own questions, challenge assumptions and take ownership of their work.</span></li>
+        <li><strong>Constructive Mentorship</strong><span>Offer thoughtful guidance, open dialogue and feedback that supports continuous growth.</span></li>
+        <li><strong>Academic Integrity</strong><span>Uphold ethical research practices, transparent methods and honest reporting of results.</span></li>
+        <li><strong>Professional Development</strong><span>Support the development of research, communication, teaching and leadership skills.</span></li>
+        <li><strong>Recognition of Contributions</strong><span>Respect individual ideas, acknowledge contributions fairly and celebrate shared achievements.</span></li>
       </ul>
       <p class="about-commitment-end">Our goal is to help future researchers grow into confident, curious and responsible independent thinkers.</p>
     </div>
