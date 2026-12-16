@@ -1,0 +1,36 @@
+[
+  {
+    "id": "rpg-uh",
+    "name": "Renewable Power Grid (RPG) Lab",
+    "lead": "Dr. Xingpeng Li",
+    "institution": "University of Houston (UH)",
+    "city": "Houston, Texas",
+    "country": "United States",
+    "latitude": 29.72,
+    "longitude": -95.34,
+    "project_slugs": [
+      "cors",
+      "remo",
+      "wake-net",
+      "watter-nex",
+      "hyperscale-watter-nex"
+    ],
+    "context": "Research developed during the founder’s doctoral work at UH.",
+    "reference": "https://rpglab.github.io/"
+  },
+  {
+    "id": "tang-fau",
+    "name": "Dr. Yufei Tang’s Research Group",
+    "lead": "Dr. Yufei Tang",
+    "institution": "Florida Atlantic University (FAU)",
+    "city": "Boca Raton, Florida",
+    "country": "United States",
+    "latitude": 26.37,
+    "longitude": -80.1,
+    "project_slugs": [
+      "trace"
+    ],
+    "context": "Research collaboration on learning-based condition monitoring and fault detection.",
+    "reference": "https://www.fau.edu/engineering/eecs/faculty/ytang/"
+  }
+]
