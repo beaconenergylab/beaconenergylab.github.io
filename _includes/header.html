@@ -5,8 +5,11 @@
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
 </div><nav id="main-nav" aria-label="Main navigation" class="wrap main-nav">
 {% for section in site.data.navigation %}
+{% if section.url %}<a class="nav-direct" href="{{ section.url | relative_url }}"{% if page.url == section.url %} aria-current="page"{% endif %}>{{ section.title | escape }}</a>
+{% else %}
 <details class="nav-group"><summary>{{ section.title | escape }}</summary><ul>
 {% for link in section.items %}<li><a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a></li>{% endfor %}
 </ul></details>
+{% endif %}
 {% endfor %}
 </nav></header>

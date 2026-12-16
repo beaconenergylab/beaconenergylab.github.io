@@ -21,6 +21,10 @@
     ]
   },
   {
+    "title": "BEACON Grid Challenge",
+    "url": "/resources/grid-challenge/"
+  },
+  {
     "title": "Research",
     "items": [
       {
@@ -64,10 +68,6 @@
       {
         "title": "Interactive Tools",
         "url": "/resources/?type=tool"
-      },
-      {
-        "title": "BEACON Grid Challenge",
-        "url": "/resources/grid-challenge/"
       },
       {
         "title": "Technical Resources",
