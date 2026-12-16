@@ -2,7 +2,7 @@
 layout: page
 title: People
 section: People
-summary: The people of BEACON Lab.
+summary: Meet the humans behind the equations at BEACON.
 permalink: /people/
 ---
 <div class="people-directory">
