@@ -200,3 +200,6 @@
 
 /* Homepage: distinct, compact interactive challenge band. */
 .section.home-publications{padding-bottom:1.25rem}.section.home-grid-challenge{padding-block:1.25rem 2rem;background:#EAF5F2;border-top:1px solid #D5E8E3}.home-challenge-copy{padding:.5rem clamp(1rem,2.5vw,1.75rem)}.home-challenge-copy .eyebrow{color:var(--teal);margin-bottom:.65rem}.home-challenge-copy h2{margin-bottom:.65rem}.home-challenge-copy p:not(.eyebrow){color:var(--steel);max-width:90ch}.home-challenge-copy .button{margin-top:.15rem}@media(max-width:720px){.section.home-publications{padding-bottom:1rem}.section.home-grid-challenge{padding-block:1rem 1.5rem}}
+
+/* Align challenge copy with the site content grid and reuse approved mission artwork. */
+.home-challenge-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,4vw,3rem)}.home-challenge-copy{padding:.5rem 0;min-width:0}.home-challenge-art{display:block;min-width:0;border-radius:6px;overflow:hidden;justify-self:end;width:100%;max-width:480px}.home-challenge-art img{display:block;width:100%;height:auto}.home-challenge-art:hover img{filter:brightness(1.04)}@media(max-width:720px){.home-challenge-grid{grid-template-columns:1fr;gap:1rem}.home-challenge-art{justify-self:start;max-width:100%}}
