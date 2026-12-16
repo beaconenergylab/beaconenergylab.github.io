@@ -33,5 +33,20 @@
     ],
     "context": "Research collaboration on learning-based condition monitoring and fault detection.",
     "reference": "https://www.fau.edu/engineering/eecs/faculty/ytang/"
+  },
+  {
+    "id": "roice-uh",
+    "name": "Repurposing Offshore Infrastructure for Continued Energy (ROICE)",
+    "lead": "Dr. Ram Seetharam",
+    "institution": "University of Houston (UH)",
+    "city": "Houston, Texas",
+    "country": "United States",
+    "latitude": 29.72,
+    "longitude": -95.34,
+    "project_slugs": [
+      "trace"
+    ],
+    "context": "UH Energy program. Research collaboration on sensor channel selection and fault detection for offshore platforms.",
+    "reference": "https://www.uh.edu/energy/roice/"
   }
 ]
