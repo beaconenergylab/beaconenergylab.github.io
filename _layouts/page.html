@@ -8,8 +8,8 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     <p class="publication-authors">{% include publication-authors.html authors=page.authors %}</p>
     {% if page.venue %}<p class="publication-venue">{{ page.venue | escape }}</p>{% endif %}
-    {% if page.doi or page.link or page.bibtex %}
-    <div class="publication-hero-links">{% include publication-links.html paper=page %}</div>
+    {% if page.doi or page.link or page.bibtex or page.preprint_url or page.pdf_url or page.code_url or page.dataset_url %}
+    <div class="publication-hero-links">{% include publication-links.html paper=page show_resources=true %}</div>
     {% endif %}
   </div>
 </section>

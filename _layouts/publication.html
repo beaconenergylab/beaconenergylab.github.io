@@ -13,16 +13,31 @@ section: Scholarship / Publications
     {% include publication-links.html paper=page %}
   </div>
   {% endunless %}
+  {% if page.abstract %}
+  <section class="publication-abstract" aria-labelledby="abstract-heading">
+    <h2 id="abstract-heading">Abstract</h2>
+    <p>{{ page.abstract | escape }}</p>
+  </section>
+  {% else %}
   <h2>Overview</h2>
   <p>{{ page.summary | escape }}</p>
+  {% endif %}
+  {% if page.index_terms.size > 0 %}
+  <section class="publication-index" aria-labelledby="index-terms-heading">
+    <h2 id="index-terms-heading">Index Terms</h2>
+    <ul class="publication-index-terms">{% for term in page.index_terms %}<li>{{ term | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
   {{ content }}
   {% if page.projects.size > 0 %}
-  <h2>Related research projects</h2>
+  <h2>Related {% if page.projects.size == 1 %}Research Project{% else %}Research Projects{% endif %}</h2>
   <ul class="area-project-links">{% for slug in page.projects %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<li><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></li>{% endif %}{% endfor %}</ul>
   {% endif %}
+  {% unless page.publication_hero %}
   {% if page.code_url or page.dataset_url %}
   <h2>Research resources</h2>
   {% if page.code_url %}<p><a href="{{ page.code_url | escape }}">Code repository ↗</a></p>{% endif %}
   {% if page.dataset_url %}<p><a href="{{ page.dataset_url | escape }}">Dataset ↗</a></p>{% endif %}
   {% endif %}
+  {% endunless %}
 </article>
