@@ -5,6 +5,7 @@ year: 2026
 publication_order: 202601
 type: "journal"
 type_label: "Journal article"
+publication_hero: true
 authors: "Ann Mary Toms, Xingpeng Li"
 venue: "Renewable Energy, Vol. 273, Article 126078"
 summary: "Wind farm layout and collection cable optimization accounting for turbine wake interactions, turbine selection and multiple hub heights."
