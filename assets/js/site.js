@@ -25,7 +25,7 @@ if(form){
   for(const control of [type,year,researcher])if(control)control.addEventListener("change",filter);
   form.addEventListener("reset",()=>setTimeout(filter,0));filter();
 }
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-bibtex]");if(!b)return;const scope=b.closest(".publication-record");const code=scope?.querySelector("[data-bibtex]");const status=scope?.querySelector(".copy-status");if(!code)return;try{await navigator.clipboard.writeText(code.textContent);if(status)status.textContent="Copied";}catch{const d=scope.querySelector(".publication-bibtex");if(d)d.open=true;if(status)status.textContent="Select and copy the citation below.";}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy-bibtex]");if(!b)return;const scope=b.closest(".publication-record, .publication-hero-links");const code=scope?.querySelector("[data-bibtex]");const status=scope?.querySelector(".copy-status");if(!code)return;try{await navigator.clipboard.writeText(code.textContent);if(status)status.textContent="Copied";}catch{const d=scope.querySelector(".publication-bibtex");if(d)d.open=true;if(status)status.textContent="Select and copy the citation below.";}});
 /* Progressive enhancement: without JavaScript, all sections remain accessible. */
 document.querySelectorAll("[data-profile-tabs]").forEach(root=>{
   const bar=root.querySelector(".profile-tab-bar");

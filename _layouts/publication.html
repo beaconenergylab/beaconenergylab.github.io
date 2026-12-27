@@ -4,6 +4,7 @@ section: Scholarship / Publications
 ---
 <p><a href="{{ '/publications/' | relative_url }}">← All publications</a></p>
 <article class="publication-detail">
+  {% unless page.publication_hero %}
   <div class="publication-record">
     <p class="publication-type">{{ page.type_label | escape }} · {{ page.year }}</p>
     <p class="publication-authors">{% include publication-authors.html authors=page.authors %}</p>
@@ -11,6 +12,7 @@ section: Scholarship / Publications
     <p>Research origin: {{ page.origin | escape }}</p>
     {% include publication-links.html paper=page %}
   </div>
+  {% endunless %}
   <h2>Overview</h2>
   <p>{{ page.summary | escape }}</p>
   {{ content }}

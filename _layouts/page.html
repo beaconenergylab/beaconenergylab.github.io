@@ -1,5 +1,19 @@
 ---
 layout: default
 ---
-<section class="page-hero"><div class="wrap"><p class="eyebrow">{% if page.publication_hero %}{{ page.type_label | escape }}{% else %}{{ page.section | default: "BEACON LAB" | escape }}{% endif %}</p><h1>{{ page.title | escape }}</h1>{% if page.publication_hero %}<p class="lead">{{ page.authors | escape }}</p>{% elsif page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}</div></section>
-<div class="wrap content">{{ content }}</div>
+{% if page.publication_hero %}
+<section class="page-hero publication-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.type_label | escape }}{% if page.year %} · {{ page.year }}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="publication-authors">{% include publication-authors.html authors=page.authors %}</p>
+    {% if page.venue %}<p class="publication-venue">{{ page.venue | escape }}</p>{% endif %}
+    {% if page.doi or page.link or page.bibtex %}
+    <div class="publication-hero-links">{% include publication-links.html paper=page %}</div>
+    {% endif %}
+  </div>
+</section>
+{% else %}
+<section class="page-hero"><div class="wrap"><p class="eyebrow">{{ page.section | default: "BEACON LAB" | escape }}</p><h1>{{ page.title | escape }}</h1>{% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}</div></section>
+{% endif %}
+<div class="wrap content{% if page.publication_hero %} publication-hero-content{% endif %}">{{ content }}</div>
