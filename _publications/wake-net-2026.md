@@ -17,7 +17,7 @@ abstract: >-
 index_terms: ["Jensen wake modelling", "Optimization", "Wake effect", "Wind farm planning"]
 preprint_url: "https://arxiv.org/abs/2603.23372"
 pdf_url: "https://arxiv.org/pdf/2603.23372"
-code_url: "https://github.com/rpglab/WAKE-NET"
-dataset_url: "https://github.com/rpglab/WAKE-NET#input-wind-data-workbooks"
+code_url: "https://github.com/beaconenergylab/WAKE-NET"
+dataset_url: "https://github.com/beaconenergylab/WAKE-NET#input-wind-data-workbooks"
 bibtex: "@article{toms2026wakenet,\n  author = {Toms, Ann Mary and Li, Xingpeng},\n  title = {WAKE-NET: A 3D-wake-aware economic turbine layout and cabling optimization framework for multi-capacity multi-hub-height wind farms serving grid-scale and industrial power systems},\n  year = {2026},\n  journal = {Renewable Energy},\n  volume = {273},\n  pages = {126078},\n  doi = {10.1016/j.renene.2026.126078}\n}"
 ---
