@@ -230,6 +230,6 @@
 /* Paper body: abstract, official index terms and related project. */
 .publication-hero-content .publication-detail h2{font-size:clamp(1.35rem,2vw,1.65rem);margin:1.7rem 0 .65rem}
 .publication-hero-content .publication-abstract h2{margin-top:.9rem}
-.publication-abstract p{max-width:92ch;line-height:1.8;color:var(--navy)}
+.publication-abstract p{max-width:92ch;line-height:1.8;color:var(--navy);text-align:justify;text-align-last:left;hyphens:auto}
 .publication-index-terms{display:flex;flex-wrap:wrap;gap:.45rem .6rem;list-style:none;margin:0;padding:0}
 .publication-index-terms li{font-size:.85rem;line-height:1.4;color:var(--teal);background:#EAF5F2;border:1px solid #D5E8E3;border-radius:4px;padding:.35rem .65rem}
