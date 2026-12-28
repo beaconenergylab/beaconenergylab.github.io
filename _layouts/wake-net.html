@@ -125,21 +125,5 @@ layout: default
     </article>
     <article class="wake-finding wake-regional"><h3>Regional Wind Characteristics Matter</h3><p>Average wind speed is only part of the story. Wind direction, frequency distributions and turbine characteristics together determine the best configuration. Alaska achieved the highest annual energy production of the offshore cases; the modelled Indiana site was uneconomic under the study assumptions.</p></article>
   </section>
-  <section class="wake-section" aria-labelledby="wake-software-title">
-    <h2 id="wake-software-title">Open-Source Software and Data</h2>
-    <p>The WAKE-NET Python implementation and example wind resource datasets are available for reproducibility, further development and academic applications.</p>
-    <div class="wake-resource-grid">
-      {% assign resources = site.resources | where_exp: "r", "r.projects contains page.slug" %}
-      {% for item in resources %}<article class="wake-resource"><h3>{{ item.title | escape }}</h3><p>{{ item.summary | escape }}</p><a class="button secondary" href="{{ item.link | escape }}">{% if item.type == 'dataset' %}View Data{% else %}View Code{% endif %} ↗</a></article>{% endfor %}
-    </div>
-    <p class="wake-note">Forked from the original RPG Lab repository at the University of Houston.</p>
-  </section>
-  <section class="wake-section" aria-labelledby="wake-publications-title">
-    <h2 id="wake-publications-title">Related Publications</h2>
-    {% assign papers = site.publications | where_exp: "p", "p.projects contains page.slug" | sort: "publication_order" | reverse %}
-    {% for p in papers %}
-      <article class="wake-publication"><p class="eyebrow">{{ p.type_label | escape }} · {{ p.year }}</p><h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3><p>{% include publication-authors.html authors=p.authors %}</p><p class="wake-note"><em>{{ p.venue | escape }}</em></p><a class="read-link" href="{{ p.url | relative_url }}">Explore Publication →</a></article>
-    {% endfor %}
-  </section>
 </div>
 <dialog class="wake-dialog" data-wake-dialog aria-label="Enlarged research figure"><div class="wake-dialog-head"><p data-wake-dialog-caption></p><button type="button" data-wake-close aria-label="Close enlarged figure">Close ×</button></div><div class="wake-dialog-body"><img data-wake-full alt=""></div></dialog>
