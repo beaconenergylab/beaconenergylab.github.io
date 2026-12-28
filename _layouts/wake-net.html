@@ -1,27 +1,10 @@
 ---
-layout: default
+layout: project
 ---
-{% assign photo = site.data.photos[page.slug] %}
 {% assign cases = site.data.wake_net_cases %}
 {% assign initial = cases | first %}
 {% assign paper = site.publications | where: "slug", "wake-net-2026" | first %}
 {% assign figures = '/assets/images/research/wake-net/' %}
-<section class="page-hero wake-hero">
-  <div class="wake-hero-photo" role="img" aria-label="{{ photo.title | escape }}" style="--wake-photo:url('{{ photo.url | relative_url }}')"></div>
-  <div class="wrap wake-hero-inner">
-    <p class="eyebrow">Research Project · Published</p>
-    <h1>{{ page.title | escape }}</h1>
-    <p class="wake-hero-subtitle">Wake-Aware Wind Farm Layout and Sizing Optimization</p>
-    <p class="lead">Designing economically optimal wind farms through integrated aerodynamic and electrical infrastructure optimization.</p>
-    <div class="actions wake-actions">
-      <a class="button primary" href="{{ paper.url | relative_url }}">Journal Article →</a>
-      <a class="button outline" href="{{ paper.code_url | escape }}">Source Code ↗</a>
-    </div>
-  </div>
-  <p class="wake-hero-credit"><a href="{{ photo.source | escape }}">{{ photo.author | escape }}</a> · <a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a> · Cropped, gradient overlay</p>
-</section>
-<div class="wrap wake-page">
-  <a class="wake-back" href="{{ '/research/#projects' | relative_url }}">← All projects</a>
   <section class="wake-section wake-overview" aria-labelledby="wake-overview-title">
     <h2 id="wake-overview-title">Research Overview</h2>
     <div class="wake-overview-copy">{{ content }}</div>
@@ -125,5 +108,4 @@ layout: default
     </article>
     <article class="wake-finding wake-regional"><h3>Regional Wind Characteristics Matter</h3><p>Average wind speed is only part of the story. Wind direction, frequency distributions and turbine characteristics together determine the best configuration. Alaska achieved the highest annual energy production of the offshore cases; the modelled Indiana site was uneconomic under the study assumptions.</p></article>
   </section>
-</div>
 <dialog class="wake-dialog" data-wake-dialog aria-label="Enlarged research figure"><div class="wake-dialog-head"><p data-wake-dialog-caption></p><button type="button" data-wake-close aria-label="Close enlarged figure">Close ×</button></div><div class="wake-dialog-body"><img data-wake-full alt=""></div></dialog>

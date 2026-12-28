@@ -1,0 +1,33 @@
+{% assign photo = site.data.photos[page.slug] %}
+{% assign project_papers = site.publications | where_exp: "p", "p.projects contains page.slug" | sort: "publication_order" | reverse %}
+{% assign project_publication = project_papers | first %}
+{% assign project_resources = site.resources | where_exp: "r", "r.projects contains page.slug" %}
+{% assign project_software = project_resources | where: "type", "software" | first %}
+{% assign project_dataset = project_resources | where: "type", "dataset" | first %}
+{% assign project_status = page.project_status %}
+{% if project_status == nil and project_publication %}{% if project_publication.type == 'journal' or project_publication.type == 'conference' %}{% assign project_status = "Published" %}{% endif %}{% endif %}
+{% assign project_code = project_publication.code_url | default: project_software.link %}
+<section class="page-hero wake-hero">
+  {% if photo %}<div class="wake-hero-photo" role="img" aria-label="{{ photo.title | escape }}" style="--wake-photo:url('{{ photo.url | relative_url }}')"></div>{% endif %}
+  <div class="wrap wake-hero-inner">
+    <p class="eyebrow">Research Project{% if project_status %} · {{ project_status | escape }}{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% assign subtitle = page.hero_subtitle | default: page.summary %}
+    {% if subtitle %}<p class="wake-hero-subtitle">{{ subtitle | escape }}</p>{% endif %}
+    {% if page.hero_description %}<p class="lead">{{ page.hero_description | escape }}</p>{% endif %}
+    {% if project_papers.size > 0 or project_code or project_dataset or page.project_links %}
+    <div class="actions wake-actions">
+      {% for paper in project_papers %}
+        {% case paper.type %}{% when 'journal' %}{% assign paper_label = 'Journal Article' %}{% when 'conference' %}{% assign paper_label = 'Conference Paper' %}{% else %}{% assign paper_label = paper.type_label | default: 'Publication' %}{% endcase %}
+        <a class="button primary" href="{{ paper.url | relative_url }}">{{ paper_label | escape }}{% if project_papers.size > 1 %} · {{ paper.year }}{% endif %} →</a>
+      {% endfor %}
+      {% if project_code %}<a class="button outline" href="{{ project_code | escape }}">Source Code ↗</a>
+      {% elsif project_dataset %}<a class="button outline" href="{{ project_dataset.link | escape }}">Data ↗</a>{% endif %}
+      {% for link in page.project_links %}<a class="button outline" href="{{ link.url | escape }}">{{ link.label | escape }} ↗</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if photo %}
+    <p class="wake-hero-credit">{% if photo.kind == 'rendering' %}Conceptual Rendering{% else %}<a href="{{ photo.source | escape }}">{{ photo.author | escape }}</a> · <a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a> · Cropped, gradient overlay{% endif %}</p>
+  {% endif %}
+</section>

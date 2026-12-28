@@ -24,7 +24,7 @@ defaults:
   - scope: {path: "", type: publications}
     values: {layout: publication}
   - scope: {path: "", type: projects}
-    values: {layout: project}
+    values: {layout: project, project_detail: true}
   - scope: {path: "", type: articles}
     values: {layout: article}
   - scope: {path: "", type: news}

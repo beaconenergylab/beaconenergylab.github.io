@@ -1,12 +1,49 @@
 ---
-layout: page
-section: Research / Projects
+layout: default
 ---
-<p><a href="{{ '/research/#projects' | relative_url }}">← All projects</a></p>
-{% if page.areas %}<div class="tags">{% for id in page.areas %}{% assign area = site.data.areas | where: "id", id | first %}{% if area %}<span>{{ area.title | escape }}</span>{% endif %}{% endfor %}</div>{% endif %}
-{% assign photo = site.data.photos[page.slug] %}
-{% if photo %}{% include project-image.html photo=photo slug=page.slug variant="project-detail-image" %}{% endif %}
-{{ content }}
-<h2>Related publications</h2>{% assign papers = site.publications | where_exp: "p", "p.projects contains page.slug" | sort: "publication_order" | reverse %}{% for paper in papers %}<article class="record"><h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3><p>{% include publication-authors.html authors=paper.authors %} · {{ paper.year }}</p><a href="{{ paper.url | relative_url }}">Publication details →</a></article>{% else %}<p>Publication details are awaiting review.</p>{% endfor %}
-<h2>Software &amp; datasets</h2>{% assign resources = site.resources | where_exp: "r", "r.projects contains page.slug" %}{% for item in resources %}<p><a href="{{ item.link | escape }}">{{ item.title | escape }}</a></p>{% else %}<p>Resources will be listed when approved for release.</p>{% endfor %}
-<h2>Contributors &amp; acknowledgments</h2><p>Project contributors, originating institutions and funding acknowledgments will be confirmed before publication.</p>
+{% include project-detail-hero.html %}
+<div class="wrap wake-page">
+  <a class="wake-back" href="{{ '/research/#projects' | relative_url }}">← All projects</a>
+  {% if page.project_custom_body %}
+    {{ content }}
+  {% else %}
+    {% assign overview = content | strip %}
+    {% if overview != "" %}
+    <section class="wake-section wake-overview" aria-labelledby="wake-overview-title">
+      <h2 id="wake-overview-title">Research Overview</h2>
+      <div class="wake-overview-copy">{{ content }}</div>
+    </section>
+    {% endif %}
+    {% if page.framework_image %}
+    <section class="wake-section" aria-labelledby="project-framework-title">
+      <h2 id="project-framework-title">The {{ page.title | escape }} Framework</h2>
+      <figure class="wake-framework">
+        <a class="wake-enlarge" href="{{ page.framework_image | relative_url }}" data-wake-enlarge data-caption="{{ page.framework_caption | default: page.title | escape }}">
+          <img src="{{ page.framework_image | relative_url }}" alt="{{ page.framework_alt | default: page.title | escape }}" loading="lazy" decoding="async">
+          <span class="wake-enlarge-label">Enlarge framework ⤢</span>
+        </a>
+      </figure>
+      {% if page.framework_description %}<div class="wake-note">{{ page.framework_description | markdownify }}</div>{% endif %}
+    </section>
+    {% endif %}
+    {% if page.project_stats %}
+    <section class="wake-section" aria-labelledby="project-glance-title">
+      <h2 id="project-glance-title">Research at a Glance</h2>
+      <div class="wake-stats">
+        {% for stat in page.project_stats %}<div><strong>{{ stat.value | escape }}</strong><h3>{{ stat.title | escape }}</h3>{% if stat.description %}<p>{{ stat.description | escape }}</p>{% endif %}</div>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    {% for item in page.project_sections %}
+    {% if item.body %}
+    <section class="wake-section" aria-labelledby="project-section-{{ forloop.index }}">
+      <h2 id="project-section-{{ forloop.index }}">{{ item.heading | escape }}</h2>
+      <div class="project-section-copy">{{ item.body | markdownify }}</div>
+    </section>
+    {% endif %}
+    {% endfor %}
+    {% if page.framework_image %}
+    <dialog class="wake-dialog" data-wake-dialog aria-label="Enlarged research figure"><div class="wake-dialog-head"><p data-wake-dialog-caption></p><button type="button" data-wake-close aria-label="Close enlarged figure">Close ×</button></div><div class="wake-dialog-body"><img data-wake-full alt=""></div></dialog>
+    {% endif %}
+  {% endif %}
+</div>

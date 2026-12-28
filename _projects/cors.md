@@ -6,10 +6,4 @@ areas: ["power","renewables","intelligence"]
 featured: false
 order: 7
 ---
-## Project overview
-
 Explores optimal sizing of on-site renewable resources for offshore microgrids.
-
-## Methodology and findings
-
-Technical figures, validated findings and citations will be added after review.

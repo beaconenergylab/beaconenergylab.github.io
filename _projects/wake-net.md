@@ -8,6 +8,9 @@ order: 5
 featured_order: 1
 layout: wake-net
 wake_net_page: true
+project_custom_body: true
+hero_subtitle: "Wake-Aware Wind Farm Layout and Sizing Optimization"
+hero_description: "Designing economically optimal wind farms through integrated aerodynamic and electrical infrastructure optimization."
 ---
 Imagine you have a stretch of ocean, excellent wind resources and a budget to build a wind farm. Install the biggest turbines and maximize energy production. Simple, right?
 
