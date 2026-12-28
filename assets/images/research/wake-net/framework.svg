@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 650" role="img" aria-labelledby="title desc">
+<title id="title">WAKE-NET optimization framework</title>
+<desc id="desc">Four inputs feed a genetic algorithm with population 50 and 200 generations. Candidate turbine coordinates, turbine types and farm extent are evaluated for wake-aware energy revenue, turbine, land and cable costs, and constraint penalties. Fitness is revenue minus costs and penalties. If 200 generations have been reached, return the best layout, cable tree, area, energy, wake loss, capacity factor and economic benefit. Otherwise retain the best four, perform crossover and mutation, and repeat. Repeat over turbine count to select the farm size.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B7A"/></marker></defs>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#0E2238}.title{font-weight:700;font-size:26px}.head{font-weight:700;font-size:19px}.sub{font-size:15.5px}.small{font-size:14px}.white{fill:#fff}.navy{fill:#0E2238}.red{fill:#C0103A}.teal{fill:#127A70}.line{stroke:#5B6B7A;stroke-width:2.1;fill:none;marker-end:url(#arrow)}</style>
+<rect width="1500" height="650" fill="#fff"/>
+<!-- Inputs -->
+<rect x="12" y="12" width="325" height="589" rx="5" fill="#FBE9ED" stroke="#C0103A" stroke-width="1.5"/>
+<text x="174.5" y="49" class="title red" text-anchor="middle">Inputs</text>
+<g text-anchor="middle">
+<rect x="29" y="73" width="291" height="119" rx="5" fill="#fff" stroke="#dcb5bf"/>
+<text x="174.5" y="100" class="head red">Wind Resource</text><text x="174.5" y="124" class="sub"><tspan x="174.5">5 years of hourly speed and direction</tspan><tspan x="174.5" dy="21">12 sectors × speed bins</tspan></text>
+<rect x="29" y="203" width="291" height="119" rx="5" fill="#fff" stroke="#dcb5bf"/>
+<text x="174.5" y="230" class="head red">Candidate Turbines</text><text x="174.5" y="254" class="sub"><tspan x="174.5">Six ratings: 8–22 MW</tspan><tspan x="174.5" dy="21">90–320 m hub heights</tspan><tspan x="174.5" dy="21">Power and thrust curves</tspan></text>
+<rect x="29" y="333" width="291" height="119" rx="5" fill="#fff" stroke="#dcb5bf"/>
+<text x="174.5" y="360" class="head red">Site</text><text x="174.5" y="384" class="sub"><tspan x="174.5">Fixed substation (250 m clearance)</tspan><tspan x="174.5" dy="21">Turbine count T</tspan><tspan x="174.5" dy="21">Farm size limits</tspan></text>
+<rect x="29" y="463" width="291" height="119" rx="5" fill="#fff" stroke="#dcb5bf"/>
+<text x="174.5" y="490" class="head red">Economics</text><text x="174.5" y="514" class="sub"><tspan x="174.5">Energy value; turbine, land and</tspan><tspan x="174.5" dy="21">cable costs; discount rate and</tspan><tspan x="174.5" dy="21">project lifetime</tspan></text>
+</g>
+<!-- Optimization engine -->
+<rect x="368" y="12" width="748" height="589" rx="5" fill="#F6F8FA" stroke="#0E2238" stroke-width="1.6"/>
+<rect x="368" y="12" width="748" height="80" rx="5" fill="#0E2238"/>
+<text x="742" y="45" class="title white" text-anchor="middle">WAKE-NET</text><text x="742" y="72" class="sub white" text-anchor="middle">Genetic algorithm · population 50 · 200 generations</text>
+<g text-anchor="middle">
+<rect x="386" y="111" width="712" height="119" rx="5" fill="#fff" stroke="#0E2238"/>
+<rect x="386" y="111" width="157" height="119" rx="5" fill="#0E2238"/>
+<text x="464.5" y="158" class="head white"><tspan x="464.5">Candidate</tspan><tspan x="464.5" dy="25">Design</tspan></text>
+<g fill="#EAF1F5" stroke="#afbec9"><rect x="554" y="123" width="170" height="95" rx="4"/><rect x="733" y="123" width="170" height="95" rx="4"/><rect x="912" y="123" width="174" height="95" rx="4"/></g>
+<text x="639" y="150" class="head"><tspan x="639">Turbine</tspan><tspan x="639" dy="22">Coordinates</tspan></text><text x="639" y="198" class="sub">x, y of each turbine</text>
+<text x="818" y="158" class="head">Turbine Type</text><text x="818" y="184" class="sub"><tspan x="818">Sets rating and</tspan><tspan x="818" dy="19">hub height</tspan></text>
+<text x="999" y="158" class="head">Farm Extent</text><text x="999" y="191" class="sub">Width × height</text>
+<!-- evaluation subgroups -->
+<g fill="#fff" stroke="#bacbd5"><rect x="386" y="257" width="230" height="225" rx="5"/><rect x="627" y="257" width="230" height="225" rx="5"/><rect x="868" y="257" width="230" height="225" rx="5"/></g>
+<g fill="#0E2238"><rect x="386" y="257" width="230" height="49" rx="4"/><rect x="627" y="257" width="230" height="49" rx="4"/><rect x="868" y="257" width="230" height="49" rx="4"/></g>
+<text x="501" y="288" class="head white">Energy</text><text x="742" y="288" class="head white">Costs</text><text x="983" y="288" class="head white">Penalties</text>
+<g fill="#EAF1F5" stroke="#c6d4df"><rect x="398" y="319" width="206" height="39" rx="4"/><rect x="398" y="373" width="206" height="39" rx="4"/><rect x="398" y="427" width="206" height="39" rx="4"/><rect x="639" y="319" width="206" height="39" rx="4"/><rect x="639" y="373" width="206" height="39" rx="4"/><rect x="639" y="427" width="206" height="39" rx="4"/><rect x="880" y="339" width="206" height="45" rx="4"/><rect x="880" y="406" width="206" height="45" rx="4"/></g>
+<text x="501" y="344" class="sub">3D Jensen Wake</text><text x="501" y="398" class="sub">Effective Wind → Power</text><text x="501" y="452" class="sub">AEP → Revenue</text>
+<text x="742" y="344" class="sub">Turbine CapEx + O&amp;M</text><text x="742" y="398" class="sub">Land (Farm Extent)</text><text x="742" y="452" class="sub">MST Cable to Substation</text>
+<text x="983" y="367" class="sub">Farm Boundary</text><text x="983" y="434" class="sub">Substation Clearance</text>
+<rect x="386" y="509" width="712" height="73" rx="5" fill="#F2A93B"/>
+<text x="742" y="552" class="head">Fitness: Profit = Revenue − Costs − Penalties</text>
+</g>
+<path d="M337 169H386" class="line"/><path d="M501 230V257" class="line"/><path d="M742 230V257" class="line"/><path d="M983 230V257" class="line"/><path d="M501 358V373" class="line"/><path d="M501 412V427" class="line"/><path d="M501 482V509" class="line"/><path d="M742 482V509" class="line"/><path d="M983 482V509" class="line"/>
+<!-- Output and generation loop -->
+<rect x="1150" y="12" width="338" height="265" rx="5" fill="#127A70"/>
+<text x="1319" y="49" text-anchor="middle" class="title white">Output</text>
+<text x="1172" y="83" class="sub white"><tspan x="1172">• Turbine positions, ratings and</tspan><tspan x="1188" dy="21">hub heights</tspan><tspan x="1172" dy="25">• Cable tree (MST)</tspan><tspan x="1172" dy="25">• Farm area</tspan><tspan x="1172" dy="25">• AEP, wake loss, capacity factor</tspan><tspan x="1172" dy="25">• Annual economic benefit</tspan><tspan x="1172" dy="25">• Rerun over T to choose farm size</tspan></text>
+<path d="M1319 308L1488 370L1319 432L1150 370Z" fill="#E2F0ED" stroke="#127A70" stroke-width="2"/>
+<text x="1319" y="366" class="head teal" text-anchor="middle"><tspan x="1319">200 generations</tspan><tspan x="1319" dy="23">reached?</tspan></text>
+<rect x="1150" y="467" width="338" height="134" rx="5" fill="#E2F0ED" stroke="#127A70" stroke-width="1.5"/>
+<text x="1319" y="513" class="head teal" text-anchor="middle">Next Generation</text>
+<text x="1319" y="542" class="sub" text-anchor="middle">Keep best 4 · crossover · mutation</text>
+<path d="M1098 545H1134V370H1150" class="line"/>
+<path d="M1319 308V277" class="line"/><text x="1331" y="297" class="small teal">Yes</text>
+<path d="M1319 432V467" class="line"/><text x="1331" y="453" class="small teal">No</text>
+<path d="M1319 601V633H352V202H386" class="line"/>
+</svg>

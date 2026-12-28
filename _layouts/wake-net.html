@@ -1,0 +1,145 @@
+---
+layout: default
+---
+{% assign photo = site.data.photos[page.slug] %}
+{% assign cases = site.data.wake_net_cases %}
+{% assign initial = cases | first %}
+{% assign paper = site.publications | where: "slug", "wake-net-2026" | first %}
+{% assign figures = '/assets/images/research/wake-net/' %}
+<section class="page-hero wake-hero">
+  <div class="wake-hero-photo" role="img" aria-label="{{ photo.title | escape }}" style="--wake-photo:url('{{ photo.url | relative_url }}')"></div>
+  <div class="wrap wake-hero-inner">
+    <p class="eyebrow">Research Project · Published</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="wake-hero-subtitle">Wake-Aware Wind Farm Layout and Sizing Optimization</p>
+    <p class="lead">Designing economically optimal wind farms through integrated aerodynamic and electrical infrastructure optimization.</p>
+    <div class="actions wake-actions">
+      <a class="button primary" href="{{ paper.url | relative_url }}">Journal Article →</a>
+      <a class="button outline" href="{{ paper.code_url | escape }}">Source Code ↗</a>
+    </div>
+  </div>
+  <p class="wake-hero-credit"><a href="{{ photo.source | escape }}">{{ photo.author | escape }}</a> · <a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a> · Cropped, gradient overlay</p>
+</section>
+<div class="wrap wake-page">
+  <a class="wake-back" href="{{ '/research/#projects' | relative_url }}">← All projects</a>
+  <section class="wake-section wake-overview" aria-labelledby="wake-overview-title">
+    <h2 id="wake-overview-title">Research Overview</h2>
+    <div class="wake-overview-copy">{{ content }}</div>
+  </section>
+  <section class="wake-section" aria-labelledby="wake-framework-title">
+    <h2 id="wake-framework-title">The WAKE-NET Framework</h2>
+    <figure class="wake-framework">
+      <a class="wake-enlarge" href="{{ figures | append: 'framework.svg' | relative_url }}" data-wake-enlarge data-caption="WAKE-NET optimization framework, adapted from the defense slides.">
+        <img src="{{ figures | append: 'framework.svg' | relative_url }}" alt="WAKE-NET genetic algorithm: wind, turbine, site and economic inputs; candidate design; energy, costs and penalties; fitness evaluation; next generation feedback loop; optimized outputs." width="1500" height="650">
+        <span class="wake-enlarge-label">Enlarge framework ⤢</span>
+      </a>
+    </figure>
+    <p class="wake-note">The model maximizes annual economic benefit by combining three-dimensional Jensen wake calculations, turbine and hub-height selection, site constraints and minimum spanning tree (MST) cable routing.</p>
+    <details class="wake-framework-text"><summary>Read the framework as text</summary>
+      <p>Inputs: five years of hourly wind data, six candidate turbine ratings with associated hub heights and power/thrust curves, a fixed substation with 250 m clearance, fixed turbine count per run, farm size limits and economic assumptions.</p>
+      <p>The genetic algorithm evaluates candidate turbine coordinates, turbine types and farm extent. It computes revenue from wake-adjusted energy production, subtracts turbine, land and cable costs, and applies farm-boundary and substation-clearance penalties. A population of 50 designs evolves over 200 generations, retaining the four best candidates and applying crossover and mutation.</p>
+      <p>Outputs include the selected turbine locations, types and hub heights, collection cable tree, farm area, annual energy production, wake loss, capacity factor and economic benefit. Separate runs for different turbine counts identify the most economically favourable farm size among those studied.</p>
+    </details>
+  </section>
+  <section class="wake-section" aria-labelledby="wake-glance-title">
+    <h2 id="wake-glance-title">Research at a Glance</h2>
+    <div class="wake-stats">
+      <div><strong>9</strong><h3>Geographical Case Studies</h3><p>Five offshore, four onshore.</p></div>
+      <div><strong>5 Years</strong><h3>Historical Wind Data</h3><p>Hourly speed and direction.</p></div>
+      <div><strong>8–22 MW</strong><h3>Turbine Capacities</h3><p>Six candidate turbine types.</p></div>
+      <div><strong>90–320 m</strong><h3>Hub Heights</h3><p>Vertical diversification.</p></div>
+    </div>
+  </section>
+  <section class="wake-section" aria-labelledby="wake-cases-title" data-wake-cases>
+    <h2 id="wake-cases-title">Geographical Case Studies</h2>
+    <p>Nine wind resource locations across the United States were investigated, each with 15 turbines. Select a location to explore the optimized layout and modelled performance.</p>
+    <div class="wake-case-grid">
+      <div class="wake-map-card">
+        <div class="wake-map-header"><span class="wake-map-key"><i class="wake-dot offshore"></i> Offshore</span><span class="wake-map-key"><i class="wake-dot onshore"></i> Onshore</span><button class="wake-map-reset" type="button" data-wake-reset hidden>Reset map</button></div>
+        <div id="wake-case-map" hidden aria-label="Map of nine WAKE-NET study locations"></div>
+        <div class="wake-map-fallback" data-wake-map-fallback><img src="{{ figures | append: 'sites.webp' | relative_url }}" width="475" height="484" alt="Geographic locations of offshore and onshore case studies in the paper"><p class="wake-note">Paper map: red offshore sites and blue onshore sites. Select a location below.</p></div>
+        <p class="wake-note wake-map-note">Weather station locations, not operating wind farm sites. Indiana coordinates follow the NOAA station record.</p>
+        <label class="wake-case-label" for="wake-case-select">Explore a Case Study</label>
+        <select id="wake-case-select" data-wake-select>
+          {% for c in cases %}<option value="{{ c.id }}">{{ c.name }} — {{ c.type }}</option>{% endfor %}
+        </select>
+        <div class="wake-case-detail" aria-live="polite">
+          <div class="wake-case-name"><h3 data-wake-name>{{ initial.name }} — {{ initial.type }}</h3><span data-wake-station>{{ initial.station }}</span></div>
+          <dl class="wake-case-metrics">
+            <div><dt>Installed Capacity</dt><dd data-wake-mw>{{ initial.mw }} MW</dd></div>
+            <div><dt>Capacity Factor</dt><dd data-wake-cf>{{ initial.cf }}%</dd></div>
+            <div><dt>Annual Energy Production</dt><dd data-wake-aep>1,549.71 GWh</dd></div>
+            <div><dt>Optimized Farm Area</dt><dd data-wake-area>{{ initial.area }} km²</dd></div>
+            <div><dt>Collection Cable Length</dt><dd data-wake-cable>{{ initial.cable }} km</dd></div>
+            <div><dt>Annual Economic Benefit</dt><dd data-wake-aeb>${{ initial.aeb }}M/yr</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="wake-layout-card">
+        <h3>Optimized Turbine Layout</h3>
+        <div class="wake-layout-plot">
+          <a data-wake-enlarge data-wake-layout-link href="{{ figures | append: initial.id | append: '.jpg' | relative_url }}" data-caption="Alaska offshore — Figure 9(a).">
+            <img data-wake-layout src="{{ figures | append: initial.id | append: '.jpg' | relative_url }}" alt="Optimized Alaska offshore layout from Figure 9(a)" width="462" height="602">
+          </a>
+          <img class="wake-legend" src="{{ figures | append: 'turbine-legend.jpg' | relative_url }}" alt="Turbine markers by capacity: 8, 11, 14, 16, 18 and 22 MW" width="277" height="327">
+        </div>
+        <p class="wake-note" data-wake-figure>Figure 9(a) · WAKE-NET research paper. Click the layout to enlarge.</p>
+      </div>
+    </div>
+    <details class="wake-results-table"><summary>View All Case Study Results</summary>
+      <div class="wake-table-scroll"><table><thead><tr><th scope="col">Location</th><th scope="col">Capacity (MW)</th><th scope="col">AEP (GWh/yr)</th><th scope="col">Capacity Factor (%)</th><th scope="col">Area (km²)</th><th scope="col">Cable (km)</th><th scope="col">AEB ($M/yr)</th></tr></thead><tbody>
+      {% for c in cases %}<tr><th scope="row">{{ c.name }} · {{ c.type }}</th><td>{{ c.mw }}</td><td>{{ c.aep }}</td><td>{{ c.cf }}</td><td>{{ c.area }}</td><td>{{ c.cable }}</td><td>{{ c.aeb }}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </details>
+    <p class="wake-note">Source: Tables 1–2 and Figures 9 and 12 of the <a href="{{ paper.url | relative_url }}">WAKE-NET paper</a>. Results reflect the study's assumed costs and electricity price; they are not operating-project financial forecasts.</p>
+    <script type="application/json" data-wake-data>{{ cases | jsonify }}</script>
+  </section>
+  <section class="wake-section" aria-labelledby="wake-findings-title">
+    <h2 id="wake-findings-title">Key Research Findings</h2>
+    <article class="wake-finding">
+      <div class="wake-finding-copy"><h3>Wake-Aware Design Improves Economic Performance</h3><p>In the offshore California case study, ignoring wake interactions overestimated annual energy production by <strong>46.48 GWh</strong>. Designing for wake interactions from the start yielded a more profitable modelled layout than optimizing without wakes and accounting for them afterward.</p></div>
+      <figure class="wake-chart">
+        <h4>Annual Economic Benefit</h4><p class="wake-note">California offshore · 15 turbines · $M/year</p>
+        <div class="wake-bar-label"><span>Wake-Ignorant — Predicted</span><strong>$55.85M</strong></div><div class="wake-bar-track"><span style="width:93.08%;background:#9daab4"></span></div>
+        <div class="wake-bar-label"><span>Wake-Ignorant — Adjusted for Wakes</span><strong>$36.79M</strong></div><div class="wake-bar-track"><span style="width:61.32%;background:#D18B2C"></span></div>
+        <div class="wake-bar-label"><span>WAKE-NET</span><strong>$51.59M</strong></div><div class="wake-bar-track"><span style="width:85.98%;background:var(--teal)"></span></div>
+        <figcaption>Source: Table 5. Annual economic benefit under the study assumptions.</figcaption>
+      </figure>
+    </article>
+    <article class="wake-finding">
+      <div class="wake-finding-copy"><h3>Taller Turbines Are Not Always Better</h3><p>Taller turbines can access stronger winds, but that does not guarantee higher profitability. A mix of hub heights can improve vertical wind resource utilization and reduce wake interference. In Alaska and Hawaii, the six-height scenario delivered the highest annual economic benefit among the configurations evaluated.</p></div>
+      <figure class="wake-chart wake-height-chart">
+        <h4>Impact of Hub-Height Diversification</h4><p class="wake-note">Annual economic benefit · $M/year</p>
+        <div class="wake-chart-legend"><span><i style="background:var(--teal)"></i> Six Heights</span><span><i style="background:#D18B2C"></i> Two Heights</span><span><i style="background:#9daab4"></i> Single Height</span></div>
+        <div class="wake-height-group"><strong>Alaska</strong><div class="wake-height-bar"><span style="width:78.78%;background:var(--teal)"></span><b>313.25</b></div><div class="wake-height-bar"><span style="width:72.11%;background:#D18B2C"></span><b>286.69</b></div><div class="wake-height-bar"><span style="width:64.28%;background:#9daab4"></span><b>255.54</b></div></div>
+        <div class="wake-height-group"><strong>Hawaii</strong><div class="wake-height-bar"><span style="width:31.35%;background:var(--teal)"></span><b>124.64</b></div><div class="wake-height-bar"><span style="width:26.19%;background:#D18B2C"></span><b>104.15</b></div><div class="wake-height-bar"><span style="width:27.13%;background:#9daab4"></span><b>107.88</b></div></div>
+        <figcaption>Source: Tables 3–4. Additional height-dependent structural and foundation costs were not modelled.</figcaption>
+      </figure>
+    </article>
+    <article class="wake-finding">
+      <div class="wake-finding-copy"><h3>More Turbines Do Not Always Mean More Profit</h3><p>Within a constrained area, additional turbines intensify wake interactions and reduce marginal economic benefits. In the Alaska sensitivity study, annual economic benefit peaked at approximately <strong>26 turbines within 145 km²</strong>. Adding more reduced profitability.</p></div>
+      <figure class="wake-chart wake-scaling">
+        <h4>Impact of Wind Farm Scaling</h4><a href="{{ figures | append: 'scaling.webp' | relative_url }}" data-wake-enlarge data-caption="Figure 16: impact of wind farm scaling on farm performance."><img loading="lazy" decoding="async" src="{{ figures | append: 'scaling.webp' | relative_url }}" width="1299" height="608" alt="Figure 16: annual economic benefit rises to a peak around 26 turbines and then declines; capacity factor falls as farm density rises."></a>
+        <figcaption>Figure 16 from the paper. Click to enlarge.</figcaption>
+      </figure>
+    </article>
+    <article class="wake-finding wake-regional"><h3>Regional Wind Characteristics Matter</h3><p>Average wind speed is only part of the story. Wind direction, frequency distributions and turbine characteristics together determine the best configuration. Alaska achieved the highest annual energy production of the offshore cases; the modelled Indiana site was uneconomic under the study assumptions.</p></article>
+  </section>
+  <section class="wake-section" aria-labelledby="wake-software-title">
+    <h2 id="wake-software-title">Open-Source Software and Data</h2>
+    <p>The WAKE-NET Python implementation and example wind resource datasets are available for reproducibility, further development and academic applications.</p>
+    <div class="wake-resource-grid">
+      {% assign resources = site.resources | where_exp: "r", "r.projects contains page.slug" %}
+      {% for item in resources %}<article class="wake-resource"><h3>{{ item.title | escape }}</h3><p>{{ item.summary | escape }}</p><a class="button secondary" href="{{ item.link | escape }}">{% if item.type == 'dataset' %}View Data{% else %}View Code{% endif %} ↗</a></article>{% endfor %}
+    </div>
+    <p class="wake-note">Forked from the original RPG Lab repository at the University of Houston.</p>
+  </section>
+  <section class="wake-section" aria-labelledby="wake-publications-title">
+    <h2 id="wake-publications-title">Related Publications</h2>
+    {% assign papers = site.publications | where_exp: "p", "p.projects contains page.slug" | sort: "publication_order" | reverse %}
+    {% for p in papers %}
+      <article class="wake-publication"><p class="eyebrow">{{ p.type_label | escape }} · {{ p.year }}</p><h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3><p>{% include publication-authors.html authors=p.authors %}</p><p class="wake-note"><em>{{ p.venue | escape }}</em></p><a class="read-link" href="{{ p.url | relative_url }}">Explore Publication →</a></article>
+    {% endfor %}
+  </section>
+</div>
+<dialog class="wake-dialog" data-wake-dialog aria-label="Enlarged research figure"><div class="wake-dialog-head"><p data-wake-dialog-caption></p><button type="button" data-wake-close aria-label="Close enlarged figure">Close ×</button></div><div class="wake-dialog-body"><img data-wake-full alt=""></div></dialog>
