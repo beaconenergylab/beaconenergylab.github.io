@@ -4,7 +4,7 @@ slug: orca
 summary: "Cost-optimal renewable microgrid planning for floating AI datacenters."
 areas: ["power","renewables","digital","intelligence"]
 featured: false
-order: 7
+order: 1
 ---
 **Optimizer of Renewable generation Cost and Capacity for AI datacenters**
 

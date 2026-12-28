@@ -4,7 +4,7 @@ slug: cors
 summary: "Cost optimization of renewable resources for offshore microgrids."
 areas: ["power","renewables","intelligence"]
 featured: false
-order: 5
+order: 7
 ---
 ## Project overview
 

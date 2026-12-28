@@ -4,7 +4,7 @@ slug: trace
 summary: "Learning-based condition event recognition."
 areas: ["intelligence"]
 featured: false
-order: 6
+order: 2
 ---
 ## Project overview
 

@@ -4,7 +4,8 @@ slug: wake-net
 summary: "Wake-aware wind farm layout, sizing and economic optimization."
 areas: ["renewables","power","intelligence"]
 featured: true
-order: 1
+order: 5
+featured_order: 1
 ---
 ## Project overview
 

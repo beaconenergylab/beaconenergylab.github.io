@@ -4,7 +4,8 @@ slug: hyperscale-watter-nex
 summary: "Integrated water–energy planning for sustainable data centers."
 areas: ["digital","water","power","intelligence"]
 featured: true
-order: 2
+order: 3
+featured_order: 2
 ---
 ## Project overview
 
