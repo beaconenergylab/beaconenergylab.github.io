@@ -233,3 +233,15 @@
 .publication-abstract p{max-width:92ch;line-height:1.8;color:var(--navy);text-align:justify;text-align-last:left;hyphens:auto}
 .publication-index-terms{display:flex;flex-wrap:wrap;gap:.45rem .6rem;list-style:none;margin:0;padding:0}
 .publication-index-terms li{font-size:.85rem;line-height:1.4;color:var(--teal);background:#EAF5F2;border:1px solid #D5E8E3;border-radius:4px;padding:.35rem .65rem}
+
+
+/* Research portfolio imagery: shared local assets, responsive cards and uncropped detail figures. */
+.editorial-project .project-image--wake-net img{object-position:50% 61%}
+.editorial-project .project-image--hyperscale-watter-nex img{object-position:58% 52%}
+.editorial-project .project-image--remo img{object-position:69% 50%}
+.research-card-image{margin:-1.5rem -1.5rem 1.15rem;aspect-ratio:16/9;overflow:hidden;background:var(--navy)}
+.research-card-image img{width:100%;height:100%;object-fit:cover}
+.research-card-image.project-image--trace img{object-position:37% 51%}
+.project-detail-image{margin:1.35rem 0 2rem;background:var(--navy)}
+.project-detail-image img{width:100%;height:auto;object-fit:contain}
+.project-detail-image figcaption{position:static;padding:.4rem .7rem}

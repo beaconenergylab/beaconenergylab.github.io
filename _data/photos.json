@@ -8,27 +8,62 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "wake-net": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Block_Island_Offshore_Wind_Turbines.jpg",
-    "title": "Block Island offshore wind turbines",
-    "author": "Doodybutch",
-    "source": "https://commons.wikimedia.org/wiki/File:Block_Island_Offshore_Wind_Turbines.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "url": "/assets/images/research/wake-net.webp",
+    "title": "Visible wind-turbine wakes at Horns Rev 1 offshore wind farm",
+    "author": "Christian Steiness / Vattenfall",
+    "source": "https://doi.org/10.3390/en6020696",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "width": 1280,
+    "height": 720,
+    "kind": "photograph",
+    "note": "Photograph from Hasager et al. (2013), Figure 2(b), courtesy of Vattenfall. The supplied version is cropped and color-adjusted; responsive crops may also be used."
   },
   "hyperscale-watter-nex": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_(22370909788).jpg/1280px-Datacenter_Server_Racks_(22370909788).jpg",
-    "title": "Data center server racks",
-    "author": "Carl Lender",
-    "source": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    "url": "/assets/images/research/hyperscale-watter-nex.webp",
+    "width": 1672,
+    "height": 941,
+    "kind": "rendering",
+    "title": "Conceptual hyperscale data center with solar generation, cooling systems, energy storage and water treatment infrastructure"
   },
   "remo": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Solar_Panel_Farm.jpg/960px-Solar_Panel_Farm.jpg",
-    "title": "Solar panel farm",
-    "author": "TheUltimateGrass",
-    "source": "https://commons.wikimedia.org/wiki/File:Solar_Panel_Farm.jpg",
-    "license": "CC0 1.0",
-    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "url": "/assets/images/research/remo.webp",
+    "width": 1672,
+    "height": 941,
+    "kind": "rendering",
+    "title": "Conceptual offshore renewable microgrid with platforms, wind turbines and floating solar arrays at sunset"
+  },
+  "watter-nex": {
+    "url": "/assets/images/research/watter-nex.webp",
+    "width": 1672,
+    "height": 941,
+    "kind": "rendering",
+    "title": "Conceptual community water–energy microgrid with homes, a reservoir, solar generation, storage and water treatment"
+  },
+  "cors": {
+    "url": "/assets/images/research/cors.webp",
+    "width": 1672,
+    "height": 941,
+    "kind": "rendering",
+    "title": "Conceptual offshore renewable microgrid with oil and gas platforms, offshore wind, marine energy and floating solar arrays"
+  },
+  "trace": {
+    "url": "/assets/images/research/trace.webp",
+    "title": "Shell Perdido deepwater offshore oil and gas production platform",
+    "author": "BSEE",
+    "source": "https://commons.wikimedia.org/wiki/File:Shell_Perdido_deepwater_offshore_production_platform_(51115227891).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "width": 1800,
+    "height": 1198,
+    "kind": "photograph",
+    "note": "Bureau of Safety and Environmental Enforcement photograph. Resized for the web; responsive crops may be used. No affiliation or endorsement is implied."
+  },
+  "orca": {
+    "url": "/assets/images/research/orca.webp",
+    "width": 1672,
+    "height": 941,
+    "kind": "rendering",
+    "title": "Conceptual offshore floating AI data center on a repurposed FPSO with offshore wind and floating solar arrays"
   }
 }

@@ -1,0 +1,5 @@
+{% assign photo = include.photo -%}
+<figure class="project-image {{ include.variant }} project-image--{{ include.slug | escape }}">
+  <img src="{{ photo.url | relative_url | escape }}" alt="{{ photo.title | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
+  <figcaption>{% if photo.kind == "rendering" %}Conceptual Rendering{% else %}<a href="{{ photo.source | escape }}">{{ photo.author | escape }}</a> · <a href="{{ photo.license_url | escape }}">{{ photo.license | escape }}</a>{% endif %}</figcaption>
+</figure>
