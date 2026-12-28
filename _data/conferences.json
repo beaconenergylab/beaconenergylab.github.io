@@ -1,5 +1,31 @@
 [
   {
+    "id": "uh-dcgi-2026",
+    "name": "2026 Data Center Grid Integration Workshop at UH",
+    "date": "2026-11-19",
+    "date_label": "November 19, 2026",
+    "year": 2026,
+    "city": "Houston, Texas",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 29.7604,
+    "longitude": -95.3698,
+    "member_ids": [
+      "ann-mary-toms"
+    ],
+    "era": "historical",
+    "affiliation": "Renewable Power Grid Lab, University of Houston",
+    "category": "workshop",
+    "role": "Organizing Support · Student Volunteer · Poster Presenter",
+    "summary": "Ann Mary Toms helped prepare and run the workshop as a student volunteer and presented her Hyperscale WATTER-NEX research during the student poster session. The event brought together nearly 60 participants from utilities, industry, national laboratories and academia to discuss data center interconnection, grid planning, infrastructure and flexible computing workloads.",
+    "source": "https://rpglab.github.io/news/DCGI-Workshop-UH/",
+    "approved": true,
+    "project_slugs": [
+      "hyperscale-watter-nex"
+    ],
+    "photos": []
+  },
+  {
     "id": "esig-summer-2026",
     "name": "ESIG Summer Workshops: Forecasting, Grid Solutions, and Large Loads",
     "date": "2026-06-15",
@@ -17,7 +43,10 @@
     "affiliation": "Renewable Power Grid Lab, University of Houston",
     "summary": "Ann Mary Toms attended this event.",
     "source": "https://www.esig.energy/event/2026-summer-workshops/",
-    "approved": true
+    "approved": true,
+    "category": "workshop",
+    "role": "Attendee",
+    "photos": []
   },
   {
     "id": "pes-td-2026",
@@ -43,7 +72,10 @@
     ],
     "publication_slugs": [
       "wake-net-2026"
-    ]
+    ],
+    "category": "conference",
+    "role": "Poster Presenter",
+    "photos": []
   },
   {
     "id": "dtech-2026",
@@ -63,7 +95,10 @@
     "affiliation": "Renewable Power Grid Lab, University of Houston",
     "summary": "Ann Mary Toms attended this event.",
     "source": "https://www.distributech.com/industry-news/dtech-announces-sdge-host-utility-itron-presenting-sponsor-2026-event-california",
-    "approved": true
+    "approved": true,
+    "category": "conference",
+    "role": "Attendee",
+    "photos": []
   },
   {
     "id": "pes-gm-2025",
@@ -86,7 +121,10 @@
     "approved": true,
     "publication_slugs": [
       "offshore-wind-prediction-2025"
-    ]
+    ],
+    "category": "conference",
+    "role": "Attendee",
+    "photos": []
   },
   {
     "id": "otc-2025",
@@ -106,7 +144,10 @@
     "affiliation": "Renewable Power Grid Lab, University of Houston",
     "summary": "Ann Mary Toms attended this event.",
     "source": "https://aimehq.org/how-to-get-involved/events/offshore-technology-conference-2025",
-    "approved": true
+    "approved": true,
+    "category": "conference",
+    "role": "Attendee",
+    "photos": []
   },
   {
     "id": "distributech-2025",
@@ -126,7 +167,10 @@
     "affiliation": "Renewable Power Grid Lab, University of Houston",
     "summary": "Ann Mary Toms attended this event.",
     "source": "https://www.dallasconventioncenter.com/events/detail/distributech-2025",
-    "approved": true
+    "approved": true,
+    "category": "conference",
+    "role": "Attendee",
+    "photos": []
   },
   {
     "id": "pes-gm-2024",
@@ -146,7 +190,10 @@
     "affiliation": "Renewable Power Grid Lab, University of Houston",
     "summary": "Ann Mary Toms attended this event.",
     "source": "https://pes-gm.org/seattle-2024/health-safety/",
-    "approved": true
+    "approved": true,
+    "category": "conference",
+    "role": "Attendee",
+    "photos": []
   },
   {
     "id": "naps-2023",
@@ -172,6 +219,9 @@
       "cors"
     ],
     "source": "https://www.wcu.edu/engage/professional-enrichment/conferences-and-community-classes/naps-2023/index.aspx",
-    "approved": true
+    "approved": true,
+    "category": "conference",
+    "role": "Presenter",
+    "photos": []
   }
 ]

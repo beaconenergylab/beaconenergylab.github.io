@@ -1,0 +1,82 @@
+/* BEACON Around the World — academic engagement map and compact event details. */
+.engagement-journey .engagement-controls{gap:.7rem}
+.engagement-journey .engagement-controls>div{min-width:144px}
+.engagement-journey .engagement-controls .button{padding:.55rem .8rem;font-size:.83rem;align-self:end;white-space:nowrap}
+.engagement-legend{gap:.65rem 1.2rem;margin:.8rem 0 .45rem}
+.engagement-mixed{background:var(--navy)}
+.engagement-instruction{margin:.25rem 0 1.8rem;font-size:.86rem;color:var(--steel)}
+.engagement-journey-title{font-size:clamp(1.65rem,3vw,2.25rem);margin:1.75rem 0 .85rem}
+.engagement-records{display:grid;gap:.75rem}
+.engagement-journey .engagement-record{display:block;margin:0;padding:0;border:1px solid var(--line);border-left:3px solid var(--engagement-color,var(--teal));border-radius:4px;background:white;overflow:hidden}
+.engagement-journey .engagement-card-summary{list-style:none;display:flex;align-items:center;gap:1rem;cursor:pointer;padding:1.05rem 1.2rem;min-width:0}
+.engagement-journey .engagement-card-summary::-webkit-details-marker{display:none}
+.engagement-journey .engagement-card-summary::marker{content:""}
+.engagement-journey .engagement-card-summary:hover{background:var(--white)}
+.engagement-journey .engagement-card-summary:focus-visible{outline:3px solid var(--amber);outline-offset:-4px}
+.engagement-card-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.28rem;flex:1;min-width:0}
+.engagement-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;color:var(--steel);font-size:.77rem;line-height:1.35}
+.engagement-category{display:inline-flex;align-items:center;gap:.35rem;font-size:.73rem;font-weight:700;color:var(--engagement-color,var(--teal));line-height:1.3}
+.engagement-category::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--engagement-color,var(--teal));flex-shrink:0}
+.engagement-card-title{font-family:var(--head);font-size:clamp(1rem,1.6vw,1.2rem);font-weight:700;line-height:1.3;color:var(--navy);overflow-wrap:anywhere}
+.engagement-card-place,.engagement-card-role{font-size:.84rem;line-height:1.4;color:var(--steel)}
+.engagement-card-role{font-weight:600}
+.engagement-card-thumb{width:120px;height:82px;object-fit:cover;border:1px solid var(--line);border-radius:3px;flex:none}
+.engagement-card-action{flex:none;color:var(--teal);font-size:.83rem;font-weight:600;white-space:nowrap}
+.engagement-record[open] .engagement-card-action{visibility:hidden}
+.engagement-record>.engagement-detail{border-top:1px solid var(--line);padding:1rem 1.2rem}
+.engagement-detail{color:var(--navy);font-size:.93rem;line-height:1.65}
+.engagement-detail p{margin:0 0 .65rem}
+.engagement-detail-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--steel);font-size:.82rem;line-height:1.35}
+.engagement-detail-place{font-size:.9rem;color:var(--steel)}
+.engagement-detail-role{font-weight:500}
+.engagement-description{margin:.9rem 0!important;line-height:1.7}
+.engagement-detail-info{background:var(--white);border-left:2px solid var(--engagement-color,var(--teal));padding:.7rem .9rem;margin:1rem 0 1.15rem}
+.engagement-detail-info p{font-size:.84rem;line-height:1.6;margin:0 0 .4rem}
+.engagement-detail-info p:last-child{margin-bottom:0}
+.engagement-photo-heading{font-size:1.12rem;margin:1rem 0 .65rem}
+.engagement-photo-placeholder{min-height:145px;border:1px dashed #b9c8d0;border-radius:5px;background:var(--white);color:var(--steel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;font-size:.85rem}
+.engagement-photo-icon{color:#8293a0;line-height:1;display:flex}
+.engagement-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.engagement-photo{margin:0;background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.engagement-photo img{width:100%;height:auto;max-height:350px;object-fit:contain;display:block;background:#eef2f4}
+.engagement-photo figcaption{font-size:.8rem;color:var(--steel);padding:.55rem .7rem;line-height:1.45}
+.engagement-photo small{display:block;font-size:.72rem;color:var(--steel);margin-top:.25rem}
+.engagement-dialog{width:min(760px,calc(100vw - 2rem));max-height:min(88dvh,900px);max-width:none;padding:0;border:1px solid #cad7df;border-radius:8px;background:white;color:var(--navy);overflow:hidden;box-shadow:0 24px 80px #07172652}
+.engagement-dialog[open]{display:flex;flex-direction:column}
+.engagement-dialog::backdrop{background:#0e2238b8}
+.engagement-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.05rem 1.3rem;background:var(--navy);color:white;border-bottom:3px solid var(--amber)}
+.engagement-dialog-head h2{font-size:clamp(1.25rem,2.7vw,1.75rem);font-weight:700;line-height:1.3;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.engagement-dialog-close{background:transparent;border:1px solid #ffffff80;color:white;border-radius:3px;padding:.3rem .65rem;font-size:.82rem;white-space:nowrap}
+.engagement-dialog-close:hover{background:#ffffff22}
+.engagement-dialog-body{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:1.2rem 1.3rem 1.4rem}
+.engagement-dialog-back{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;font-weight:600;font-size:.84rem;margin-bottom:.8rem}
+.engagement-group-caption{margin:0 0 .85rem;font-size:.9rem;color:var(--steel)}
+.engagement-group-event{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;color:var(--navy);gap:1rem;border:1px solid var(--line);border-left:3px solid var(--engagement-color,var(--teal));border-radius:3px;background:white;padding:.8rem .9rem;margin:.65rem 0}
+.engagement-group-event:hover{background:var(--white)}
+.engagement-group-copy{display:flex;flex-direction:column;gap:.25rem}
+.engagement-group-date,.engagement-group-role{font-size:.8rem;color:var(--steel)}
+.engagement-group-title{font-family:var(--head);font-size:1.05rem;line-height:1.3}
+.engagement-group-arrow{font-size:1.25rem;color:var(--teal);flex-shrink:0}
+/* Leaflet marker hit targets stay generously sized; colored dots are smaller. */
+.engagement-map-marker{display:flex;align-items:center;justify-content:center;background:none;border:0}
+.engagement-marker-dot{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border:2px solid white;border-radius:50%;background:var(--pin-color,#127A70);box-shadow:0 2px 5px #0e223870;color:white;font-size:12px;font-weight:700;line-height:1;transition:transform .12s}
+.engagement-map-marker:hover .engagement-marker-dot,.engagement-map-marker:focus .engagement-marker-dot{transform:scale(1.2)}
+.engagement-map-marker:focus-visible{outline:3px solid var(--amber);border-radius:50%}
+.engagement-marker-multiple{width:27px;height:27px}
+.engagement-map-tooltip.leaflet-tooltip{width:280px;max-width:calc(100vw - 65px);white-space:normal;padding:0;border:1px solid var(--line);border-radius:6px;box-shadow:0 5px 20px #0e223825}
+.engagement-pin-preview{font-family:var(--body);color:var(--navy);padding:.7rem .8rem;line-height:1.4}
+.engagement-pin-preview p{margin:0}
+.engagement-preview-location{font-size:.78rem;color:var(--steel);font-weight:600;margin:0 0 .5rem!important}
+.engagement-preview-event{display:flex;flex-direction:column;gap:.3rem;margin:.4rem 0}
+.engagement-preview-event+.engagement-preview-event{padding-top:.5rem;border-top:1px solid var(--line)}
+.engagement-preview-category{font-size:.67rem;color:var(--steel)}
+.engagement-preview-name{font-family:var(--head);font-size:.91rem;font-weight:700;line-height:1.3}
+.engagement-preview-role{font-size:.72rem;color:var(--steel)}
+.engagement-preview-photos{display:flex;gap:.35rem;margin:.2rem 0}
+.engagement-preview-thumb{width:calc(50% - .18rem);height:72px;object-fit:cover;border-radius:3px;display:block;border:1px solid var(--line)}
+.engagement-preview-placeholder{padding:.5rem;text-align:center;background:var(--white);border:1px dashed #c3cfd7;border-radius:3px;color:var(--steel);font-size:.72rem;margin:.5rem 0}
+.engagement-preview-more{font-size:.75rem;color:var(--steel)}
+.engagement-preview-hint{font-size:.72rem;font-weight:600;color:var(--teal);margin:.35rem 0 0!important}
+@media(max-width:650px){.engagement-journey .engagement-controls>div{min-width:calc(50% - .7rem)}.engagement-legend{gap:.5rem .85rem;font-size:.78rem}.engagement-journey .engagement-card-summary{padding:.85rem .9rem;gap:.6rem;flex-wrap:wrap}.engagement-card-copy{flex:1 1 70%}.engagement-card-thumb{width:76px;height:62px}.engagement-card-action{flex-basis:100%;text-align:left;margin-top:.15rem}.engagement-dialog-head{padding:.85rem .9rem}.engagement-dialog-body{padding:1rem .9rem}.engagement-photo-placeholder{min-height:115px}.engagement-photo-grid{gap:.5rem}}
+@media(max-width:400px){.engagement-photo-grid{grid-template-columns:1fr}.engagement-dialog{width:calc(100vw - 1rem)}.engagement-dialog-head h2{font-size:1.15rem}.engagement-dialog-head{gap:.5rem}}
+@media(prefers-reduced-motion:reduce){.engagement-marker-dot{transition:none}}

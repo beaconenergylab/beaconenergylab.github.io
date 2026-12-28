@@ -10,45 +10,77 @@ permalink: /news/around-the-world/
 {% assign years = events | map: "year" | uniq | sort | reverse %}
 {% assign countries = events | map: "country" | uniq %}
 {% assign continents = events | map: "continent" | uniq %}
-<div class="conference-journey" data-conference-journey>
-<p><a href="{{ '/news/' | relative_url }}">← News &amp; Impact</a></p>
-<div class="conference-stats" aria-label="Conference attendance statistics">
-<div><strong data-stat="events">{{ events.size }}</strong><span>Conferences</span></div>
-<div><strong data-stat="countries">{{ countries.size }}</strong><span>Countries</span></div>
-<div><strong data-stat="continents">{{ continents.size }}</strong><span>Continents</span></div>
-</div>
-<p class="conference-context">Explore the conference journeys of our researchers, including the founder's earlier academic work. Historical entries retain their original affiliations and are not BEACON Lab activities.</p>
-<div class="conference-controls" data-conference-controls hidden>
-<div><label for="conference-year">Year</label><select id="conference-year"><option value="">All years</option>{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>
-<div><label for="conference-member">Researcher</label><select id="conference-member"><option value="">All researchers</option>{% for member in site.data.members %}{% assign attending = events | where_exp: "event", "event.member_ids contains member.id" %}{% if attending.size > 0 %}<option value="{{ member.id | escape }}">{{ member.name | escape }}</option>{% endif %}{% endfor %}</select></div>
-<div><label for="conference-era">Timeline</label><select id="conference-era"><option value="">All conferences</option><option value="beacon">BEACON era</option><option value="historical">Pre-BEACON</option></select></div>
-<div><label for="conference-query">Conference</label><input id="conference-query" type="search" placeholder="Name or location"></div>
-<button type="button" class="button secondary" data-conference-reset>Reset filters</button>
-</div>
-<div class="conference-map-frame">
-<div id="conference-map" class="conference-map" role="region" aria-label="Interactive map of conference attendance" hidden></div>
-<p class="conference-map-fallback" data-conference-map-fallback>Interactive map unavailable. Conference details are listed below.</p>
-</div>
-<div class="conference-legend"><span><i class="conference-dot beacon"></i>BEACON era</span><span><i class="conference-dot historical"></i>Pre-BEACON academic journey</span></div>
-{% if events.size == 0 %}<p>Conference locations will appear here as our researchers share their work.</p>{% endif %}
-<p class="empty" data-conference-no-results hidden>No conferences match these filters.</p>
-<h2>Conference journey</h2>
-<div class="conference-records">
-{% for event in events %}
-<article id="conference-{{ event.id | escape }}" class="conference-record" data-conference-record data-year="{{ event.year }}" data-members="{{ event.member_ids | join: ' ' | escape }}" data-era="{{ event.era | escape }}" data-lat="{{ event.latitude }}" data-lng="{{ event.longitude }}" data-country="{{ event.country | escape }}" data-continent="{{ event.continent | escape }}">
-<div class="conference-record-content">
-<p class="eyebrow">{{ event.date_label | escape }} · {% if event.era == "historical" %}PRE-BEACON{% else %}BEACON ERA{% endif %}</p>
-<h3>{{ event.name | escape }}</h3>
-<p class="conference-place">{{ event.city | escape }}, {{ event.country | escape }}</p>
-{% if event.affiliation %}<p class="conference-affiliation">Affiliation at time of attendance: {{ event.affiliation | escape }}</p>{% endif %}
-<p><strong>Attending researchers:</strong> {% for member_id in event.member_ids %}{% assign member = site.data.members | where: "id", member_id | first %}{% if member %}<a href="{{ member.profile_url | relative_url }}">{{ member.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}</p>
-{% if event.summary %}<p>{{ event.summary | escape }}</p>{% endif %}
-{% for slug in event.project_slugs %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<p>Research: <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></p>{% endif %}{% endfor %}
-{% for slug in event.publication_slugs %}{% assign paper = site.publications | where: "slug", slug | first %}{% if paper %}<p>Publication: <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></p>{% endif %}{% endfor %}
-{% if event.news_url %}<p><a href="{{ event.news_url | relative_url }}">Conference highlights →</a></p>{% endif %}
-</div>
-{% if event.photo_id %}{% assign event_photo = site.data.profile_photos | where: "approved", true | where: "id", event.photo_id | first %}{% if event_photo %}<img class="conference-photo" src="{{ event_photo.thumbnail | default: event_photo.image | relative_url }}" alt="{{ event_photo.alt | escape }}" loading="lazy">{% endif %}{% endif %}
-</article>
-{% endfor %}
-</div>
+{% assign recent_start = site.time | date: "%Y" | minus: 4 %}
+<div class="conference-journey engagement-journey" data-conference-journey data-recent-start="{{ recent_start }}">
+  <p><a href="{{ '/news/' | relative_url }}">← News &amp; Impact</a></p>
+  <div class="conference-stats" aria-label="Academic engagement statistics">
+    <div><strong data-stat="events">{{ events.size }}</strong><span>Engagements</span></div>
+    <div><strong data-stat="countries">{{ countries.size }}</strong><span>Countries</span></div>
+    <div><strong data-stat="continents">{{ continents.size }}</strong><span>Continents</span></div>
+  </div>
+  <p class="conference-context">Follow the academic journeys of our researchers, from conferences and workshops to outreach, competitions and professional engagement. Earlier activities are credited to the researchers' affiliations at the time.</p>
+  <div class="conference-controls engagement-controls" data-conference-controls hidden>
+    <div><label for="conference-year">Year</label><select id="conference-year"><option value="recent">Last 5 years</option><option value="">All years (archive)</option>{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>
+    <div><label for="engagement-category">Engagement Type</label><select id="engagement-category"><option value="">All types</option>{% for type in site.data.engagement_categories %}<option value="{{ type.id | escape }}">{{ type.label | escape }}</option>{% endfor %}</select></div>
+    <div><label for="conference-member">Researcher</label><select id="conference-member"><option value="">All researchers</option>{% for member in site.data.members %}{% assign attending = events | where_exp: "event", "event.member_ids contains member.id" %}{% if attending.size > 0 %}<option value="{{ member.id | escape }}">{{ member.name | escape }}</option>{% endif %}{% endfor %}</select></div>
+    <div><label for="conference-era">Timeline</label><select id="conference-era"><option value="">All activities</option><option value="beacon">BEACON era</option><option value="historical">Pre-BEACON</option></select></div>
+    <div><label for="conference-query">Search</label><input id="conference-query" type="search" placeholder="Event or location"></div>
+    <button type="button" class="button secondary" data-conference-reset>Reset</button>
+  </div>
+  <div class="conference-map-frame">
+    <div id="conference-map" class="conference-map" role="region" aria-label="Interactive map of academic engagements" hidden></div>
+    <p class="conference-map-fallback" data-conference-map-fallback>Interactive map unavailable. Select an event from the journey below.</p>
+  </div>
+  <div class="conference-legend engagement-legend" aria-label="Engagement map legend">
+    {% for type in site.data.engagement_categories %}<span><i class="conference-dot" style="background:{{ type.color | escape }}"></i>{{ type.label | escape }}</span>{% endfor %}
+    <span><i class="conference-dot engagement-mixed"></i>Multiple events</span>
+  </div>
+  <p class="engagement-instruction">Hover over a pin for a preview. Select a pin or an event below to see its story and photos.</p>
+  <p class="empty" data-conference-no-results hidden>No academic engagements match these filters.</p>
+  <h2 class="engagement-journey-title">Academic Engagement Journey</h2>
+  <div class="conference-records engagement-records">
+    {% for event in events %}
+      {% assign category = site.data.engagement_categories | where: "id", event.category | first %}
+      {% assign photos = event.photos | where: "approved", true | slice: 0, 4 %}
+      {% assign first_photo = photos | first %}
+      <details id="conference-{{ event.id | escape }}" class="conference-record engagement-record" data-conference-record data-year="{{ event.year }}" data-members="{{ event.member_ids | join: ' ' | escape }}" data-era="{{ event.era | escape }}" data-category="{{ event.category | escape }}" data-color="{{ category.color | default: '#127A70' | escape }}" data-category-label="{{ category.label | default: 'Engagement' | escape }}" data-name="{{ event.name | escape }}" data-date="{{ event.date_label | escape }}" data-role="{{ event.role | escape }}" data-lat="{{ event.latitude }}" data-lng="{{ event.longitude }}" data-country="{{ event.country | escape }}" data-continent="{{ event.continent | escape }}" data-city="{{ event.city | escape }}" style="--engagement-color:{{ category.color | default: '#127A70' | escape }}">
+        <summary class="engagement-card-summary">
+          <span class="engagement-card-copy">
+            <span class="engagement-meta"><span class="engagement-category">{{ category.label | default: "Engagement" | escape }}</span><span>{{ event.date_label | escape }} · {% if event.era == "historical" %}Pre-BEACON{% else %}BEACON era{% endif %}</span></span>
+            <span class="engagement-card-title">{{ event.name | escape }}</span>
+            <span class="engagement-card-place">{{ event.city | escape }}, {{ event.country | escape }}</span>
+            {% if event.role %}<span class="engagement-card-role">{{ event.role | escape }}</span>{% endif %}
+          </span>
+          {% if first_photo %}<img class="engagement-card-thumb" src="{{ first_photo.thumbnail | default: first_photo.image | relative_url }}" alt="" loading="lazy" width="120" height="82">{% endif %}
+          <span class="engagement-card-action">View event <span aria-hidden="true">→</span></span>
+        </summary>
+        <div class="engagement-detail" data-engagement-detail>
+          <p class="engagement-detail-kicker"><span class="engagement-category">{{ category.label | default: "Academic Engagement" | escape }}</span> {{ event.date_label | escape }} · {% if event.era == "historical" %}Pre-BEACON{% else %}BEACON era{% endif %}</p>
+          <p class="engagement-detail-place">{{ event.city | escape }}, {{ event.country | escape }}</p>
+          {% if event.role %}<p class="engagement-detail-role"><strong>Role:</strong> {{ event.role | escape }}</p>{% endif %}
+          {% if event.summary %}<p class="engagement-description">{{ event.summary | escape }}</p>{% endif %}
+          <div class="engagement-detail-info">
+            {% if event.affiliation %}<p><strong>Affiliation at the time:</strong> {{ event.affiliation | escape }}</p>{% endif %}
+            <p><strong>Participating researchers:</strong> {% for member_id in event.member_ids %}{% assign member = site.data.members | where: "id", member_id | first %}{% if member %}<a href="{{ member.profile_url | relative_url }}">{{ member.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}</p>
+            {% for slug in event.project_slugs %}{% assign project = site.projects | where: "slug", slug | first %}{% if project %}<p><strong>Research:</strong> <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></p>{% endif %}{% endfor %}
+            {% for slug in event.publication_slugs %}{% assign paper = site.publications | where: "slug", slug | first %}{% if paper %}<p><strong>Publication:</strong> <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></p>{% endif %}{% endfor %}
+          </div>
+          <h3 class="engagement-photo-heading">Event Photos</h3>
+          {% if photos.size > 0 %}
+          <div class="engagement-photo-grid">
+            {% for photo in photos %}
+            <figure class="engagement-photo"><img data-engagement-photo data-preview-src="{{ photo.thumbnail | default: photo.image | relative_url }}" src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">{% if photo.caption or photo.credit %}<figcaption>{{ photo.caption | escape }}{% if photo.credit %}<small>{{ photo.credit | escape }}</small>{% endif %}</figcaption>{% endif %}</figure>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="engagement-photo-placeholder"><span class="engagement-photo-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span>Photos to be added</span></div>
+          {% endif %}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <dialog class="engagement-dialog" data-engagement-dialog aria-labelledby="engagement-dialog-title">
+    <div class="engagement-dialog-head"><h2 id="engagement-dialog-title" data-engagement-dialog-title>Event Details</h2><button type="button" class="engagement-dialog-close" data-engagement-close aria-label="Close event details">Close ×</button></div>
+    <div class="engagement-dialog-body" data-engagement-dialog-body></div>
+  </dialog>
 </div>

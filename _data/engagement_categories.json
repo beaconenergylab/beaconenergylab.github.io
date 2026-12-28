@@ -1,0 +1,27 @@
+[
+  {
+    "id": "conference",
+    "label": "Conferences",
+    "color": "#127A70"
+  },
+  {
+    "id": "workshop",
+    "label": "Workshops & Events",
+    "color": "#AA650A"
+  },
+  {
+    "id": "outreach",
+    "label": "Academic Outreach",
+    "color": "#C0103A"
+  },
+  {
+    "id": "competition",
+    "label": "Competitions",
+    "color": "#7855A0"
+  },
+  {
+    "id": "professional",
+    "label": "Professional Engagement",
+    "color": "#3165A2"
+  }
+]
